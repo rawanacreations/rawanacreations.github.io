@@ -11,18 +11,24 @@
 <meta property="og:title" content="Rawana Creations | Digital Art &amp; Design Studio">
 <meta property="og:description" content="Class, ආයතන සහ business සඳහා Posters, Time Tables, Reels සහ Facebook Boosting.">
 <meta property="og:url" content="https://rawanacreations.github.io/">
-<meta property="og:image" content="https://rawanacreations.github.io/share.jpg">
+<meta property="og:image" content="https://rawanacreations.github.io/share.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0502">
+<meta name="theme-color" content="#0c3327">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='215 281 290 292' fill='%23f2982c'%3E%3Cpath d='M247 285H378C500 285 500 455 410 475L473 568H403L328 458L428 400Q442 388 428 373L318 312Q303 312 303 335L247 370ZM327 338L410 386L327 435ZM247 393L306 352V382L247 424ZM247 449L306 407V437L247 480ZM247 505L306 463V493L247 535ZM247 558L306 518V568H247Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@800&family=Yaldevi:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+<div id="nature" aria-hidden="true">
+  <img src="nature/sky.webp" alt="" data-z=".04"><img src="nature/far.webp" alt="" data-z=".14"><img src="nature/mid.webp" alt="" data-z=".32"><img src="nature/near.webp" alt="" data-z=".62"><img src="nature/front.webp" alt="" data-z="1.05">
+  <img class="corner c1" src="nature/leaves-top.webp" alt="" data-z=".9"><img class="corner c2" src="nature/leaves-low.webp" alt="" data-z="1.2">
+  <div id="dusk"></div>
+</div>
 <canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="leaves" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
 
 <header>
@@ -31,92 +37,95 @@
     <span>Rawana Creations</span>
   </a>
   <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Posters</a><a href="#reels">Reels</a><a href="#package">Package</a><a href="#contact">Contact</a></nav>
+  <button id="lang" type="button"></button>
   <a class="btn small" href="https://wa.me/94764206801">WhatsApp</a>
 </header>
 
 <main>
   <section id="top"><div class="in low">
-    <h1>මතක හිටින <em>Designs.</em></h1>
-    <p>Class, ආයතන සහ business සඳහා Posters, Time Tables, Reels සහ Facebook Boosting.</p>
-    <p class="go"><a class="btn" href="https://wa.me/94764206801">WhatsApp එකෙන් කතා කරන්න</a><a class="link" href="#work">අපි හදපු posters බලන්න</a><a class="link" href="#reels">Reels බලන්න</a></p>
+    <h1 data-en="Designs people &lt;em&gt;remember.&lt;/em&gt;">මතක හිටින <em>Designs.</em></h1>
+    <p data-en="Posters, timetables, reels and Facebook boosting for classes, institutes and businesses.">Class, ආයතන සහ business සඳහා Posters, Time Tables, Reels සහ Facebook Boosting.</p>
+    <p class="go"><a class="btn" href="https://wa.me/94764206801" data-en="Chat with us on WhatsApp">WhatsApp එකෙන් කතා කරන්න</a><a class="link" href="#work" data-en="See our posters">අපි හදපු posters බලන්න</a><a class="link" href="#reels" data-en="Watch our reels">Reels බලන්න</a></p>
   </div></section>
 
   <section><div class="in low">
-    <h2>හැමෝම Posts දානවා. ඔබේ එක <em>මතක හිටිනවද?</em></h2>
+    <h2 data-en="Everyone posts. Will yours &lt;em&gt;be remembered?&lt;/em&gt;">හැමෝම Posts දානවා. ඔබේ එක <em>මතක හිටිනවද?</em></h2>
   </div></section>
 
   <section id="services"><div class="in side">
     <h2>Poster <em>Design</em></h2>
-    <p>නව පන්ති ආරම්භයක්, seminar එකක්, offer එකක්. බැලූ ගමන් තේරෙන, ඔබේ නම මතක හිටින poster එකක්.</p>
+    <p data-en="A new class, a seminar, an offer. A poster people understand at a glance, and a name they remember.">නව පන්ති ආරම්භයක්, seminar එකක්, offer එකක්. බැලූ ගමන් තේරෙන, ඔබේ නම මතක හිටින poster එකක්.</p>
   </div></section>
 
   <section><div class="in side right">
     <h2>Time <em>Table</em></h2>
-    <p>දවස, වෙලාව, ස්ථානය. ළමයින්ටත් දෙමාපියන්ටත් එක බැල්මෙන් හොයාගන්න පුළුවන් විදියට.</p>
+    <p data-en="Day, time and place, laid out so students and parents find what they need in one look.">දවස, වෙලාව, ස්ථානය. ළමයින්ටත් දෙමාපියන්ටත් එක බැල්මෙන් හොයාගන්න පුළුවන් විදියට.</p>
   </div></section>
 
   <section><div class="in side">
-    <h2>Reels <em>වීඩියෝ</em></h2>
-    <p>අකුරු, 3D සහ sound එක්ක තත්පර කිහිපයකින් ඔබේ පණිවිඩය කියන කෙටි වීඩියෝ.</p>
-    <p class="go"><a class="btn" href="#reels">Reels බලන්න</a></p>
+    <h2 data-en="Reels &lt;em&gt;Videos&lt;/em&gt;">Reels <em>වීඩියෝ</em></h2>
+    <p data-en="Short videos that tell your message in seconds, with type, 3D and sound.">අකුරු, 3D සහ sound එක්ක තත්පර කිහිපයකින් ඔබේ පණිවිඩය කියන කෙටි වීඩියෝ.</p>
+    <p class="go"><a class="btn" href="#reels" data-en="Watch the reels">Reels බලන්න</a></p>
   </div></section>
 
   <section><div class="in side right">
     <h2>Notice <em>Design</em></h2>
-    <p>පන්ති වෙනස්කම්, නිවාඩු, විශේෂ දැනුම්දීම්. ඔබේ brand එකේ පාටින්ම.</p>
+    <p data-en="Class changes, holidays and special announcements, in your own brand colours.">පන්ති වෙනස්කම්, නිවාඩු, විශේෂ දැනුම්දීම්. ඔබේ brand එකේ පාටින්ම.</p>
   </div></section>
 
   <section id="work"><div class="in low gal">
-    <div><h2>අපි හදපු <em>Posters</em></h2><p id="cap">English බස් එක: ඕශිකා අතුරලිය</p></div>
-    <button class="btn" id="all">ලොකුවට බලන්න</button>
+    <div><h2 data-en="Posters &lt;em&gt;we made&lt;/em&gt;">අපි හදපු <em>Posters</em></h2><p id="cap" data-en="English Bus: Oshika Athuraliya">English බස් එක: ඕශිකා අතුරලිය</p></div>
+    <button class="btn" id="all" data-en="View larger">ලොකුවට බලන්න</button>
   </div></section>
 
   <div id="reels">
-    <h2>අපි හදපු <em>Reels</em></h2>
-    <p>එකක් තෝරලා බලන්න. ඊළඟ එකට යන්න උඩට swipe කරන්න.</p>
+    <h2 data-en="Reels &lt;em&gt;we made&lt;/em&gt;">අපි හදපු <em>Reels</em></h2>
+    <p data-en="Pick one to watch. Swipe up for the next.">එකක් තෝරලා බලන්න. ඊළඟ එකට යන්න උඩට swipe කරන්න.</p>
     <div class="row">
-    <a class="reel" href="reels/al-2029.mp4" data-id="al-2029"><span class="pic"><img src="reels/al-2029.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:35</time></span><b>2029 A/L නව පන්ති</b><small>Physics, Com. Maths, Chemistry</small></a>
+    <a class="reel" href="reels/al-2029.mp4" data-id="al-2029"><span class="pic"><img src="reels/al-2029.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:35</time></span><b data-en="2029 A/L New Classes">2029 A/L නව පන්ති</b><small>Physics, Com. Maths, Chemistry</small></a>
     <a class="reel" href="reels/ovin-commerce.mp4" data-id="ovin-commerce" data-wide><span class="pic"><img src="reels/ovin-commerce.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:18</time></span><b>O/L Commerce</b><small>Ovin Bimsara</small></a>
-    <a class="reel" href="reels/monthly-packages.mp4" data-id="monthly-packages"><span class="pic"><img src="reels/monthly-packages.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:30</time></span><b>මාසික Packages</b><small>Rawana Creations</small></a>
+    <a class="reel" href="reels/monthly-packages.mp4" data-id="monthly-packages"><span class="pic"><img src="reels/monthly-packages.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:30</time></span><b data-en="Monthly Packages">මාසික Packages</b><small>Rawana Creations</small></a>
     <a class="reel" href="reels/website-packages.mp4" data-id="website-packages"><span class="pic"><img src="reels/website-packages.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:29</time></span><b>Website Packages</b><small>Rawana Creations</small></a>
-    <a class="reel" href="reels/oshika-english.mp4" data-id="oshika-english"><span class="pic"><img src="reels/oshika-english.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:26</time></span><b>1-5 වසර English</b><small>ඕශිකා අතුරලිය</small></a>
+    <a class="reel" href="reels/oshika-english.mp4" data-id="oshika-english"><span class="pic"><img src="reels/oshika-english.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:26</time></span><b data-en="Grade 1-5 English">1-5 වසර English</b><small data-en="Oshika Athuraliya">ඕශිකා අතුරලිය</small></a>
     <a class="reel" href="reels/ravindu-ict.mp4" data-id="ravindu-ict"><span class="pic"><img src="reels/ravindu-ict.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:24</time></span><b>2029 ICT Theory</b><small>ictfromabc</small></a>
-    <a class="reel" href="reels/anuradha-physics.mp4" data-id="anuradha-physics"><span class="pic"><img src="reels/anuradha-physics.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:28</time></span><b>2029 Physics Theory</b><small>අනුරාධ පෙරේරා</small></a>
-    <a class="reel" href="reels/ahinsa-grade-1-5.mp4" data-id="ahinsa-grade-1-5"><span class="pic"><img src="reels/ahinsa-grade-1-5.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:29</time></span><b>1-5 ශ්‍රේණි</b><small>අහිංසා පාරමී මිස්</small></a>
-    <a class="reel" href="reels/sadamali-history.mp4" data-id="sadamali-history"><span class="pic"><img src="reels/sadamali-history.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:31</time></span><b>ඉතිහාසය 2027</b><small>සදමාලි කන්දෙ ආරච්චි</small></a>
-    <a class="reel" href="reels/supun-maths.mp4" data-id="supun-maths"><span class="pic"><img src="reels/supun-maths.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:33</time></span><b>2029 Combined Maths</b><small>සුපුන් විජේවික්‍රම</small></a>
+    <a class="reel" href="reels/anuradha-physics.mp4" data-id="anuradha-physics"><span class="pic"><img src="reels/anuradha-physics.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:28</time></span><b>2029 Physics Theory</b><small data-en="Anuradha Perera">අනුරාධ පෙරේරා</small></a>
+    <a class="reel" href="reels/ahinsa-grade-1-5.mp4" data-id="ahinsa-grade-1-5"><span class="pic"><img src="reels/ahinsa-grade-1-5.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:29</time></span><b data-en="Grades 1-5">1-5 ශ්‍රේණි</b><small data-en="Ahinsa Parami">අහිංසා පාරමී මිස්</small></a>
+    <a class="reel" href="reels/sadamali-history.mp4" data-id="sadamali-history"><span class="pic"><img src="reels/sadamali-history.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:31</time></span><b data-en="History 2027">ඉතිහාසය 2027</b><small data-en="Sadamali Kande Arachchi">සදමාලි කන්දෙ ආරච්චි</small></a>
+    <a class="reel" href="reels/supun-maths.mp4" data-id="supun-maths"><span class="pic"><img src="reels/supun-maths.jpg" width="540" height="960" loading="lazy" alt=""><i aria-hidden="true"></i><time>0:33</time></span><b>2029 Combined Maths</b><small data-en="Supun Wijewickrama">සුපුන් විජේවික්‍රම</small></a>
     </div>
   </div>
 
   <section id="package"><div class="in mid">
     <h2>Post Design + Facebook Boosting</h2>
-    <p class="price"><span>රු.</span> 5,000/-</p>
-    <p>දෙකම එකට!</p>
-    <p class="go"><a class="btn" href="https://wa.me/94764206801">මේ package එක ගන්න</a></p>
+    <p class="price"><span data-en="Rs.">රු.</span> 5,000/-</p>
+    <p data-en="Both in one!">දෙකම එකට!</p>
+    <p class="go"><a class="btn" href="https://wa.me/94764206801" data-en="Get this package">මේ package එක ගන්න</a></p>
   </div></section>
 
   <section id="contact"><div class="in low">
-    <h2>දැන්ම <em>කතා කරන්න</em></h2>
+    <h2 data-en="Let's &lt;em&gt;talk&lt;/em&gt;">දැන්ම <em>කතා කරන්න</em></h2>
     <p class="nums"><a href="tel:+94705382155"><span>Call</span>070 538 2155</a><a href="https://wa.me/94764206801"><span>WhatsApp</span>076 420 6801</a><a class="mail" href="mailto:rawanacreations@outlook.com"><span>Email</span>rawanacreations@outlook.com</a></p>
-    <p class="fine">Rawana Creations, Digital Art &amp; Design Studio. Notice design එක sample එකක්.</p>
+    <p class="fine" data-en="Rawana Creations, Digital Art &amp;amp; Design Studio. The notice design is a sample.">Rawana Creations, Digital Art &amp; Design Studio. Notice design එක sample එකක්.</p>
   </div></section>
 </main>
-<dialog id="works" aria-label="අපි හදපු posters">
+<dialog id="works" aria-label="අපි හදපු posters" data-en-aria="Posters we made">
   <button class="btn small">Close</button>
-  <figure><img src="work/english-bus.jpg" width="960" height="1201" alt="English බස් එක: ඕශිකා අතුරලිය"><figcaption>English බස් එක: ඕශිකා අතුරලිය</figcaption></figure>
-  <figure><img src="work/maths-angle.jpg" width="960" height="1201" alt="Combined Maths: සුපුන් විජේවික්‍රම"><figcaption>Combined Maths: සුපුන් විජේවික්‍රම</figcaption></figure>
-  <figure><img src="work/history.jpg" width="960" height="1201" alt="ඉතිහාසය: සදමාලි කන්දෙ ආරච්චි"><figcaption>ඉතිහාසය: සදමාලි කන්දෙ ආරච්චි</figcaption></figure>
-  <figure><img src="work/grade-1-5.jpg" width="960" height="960" alt="1-5 ශ්‍රේණි: අහිංසා පාරමී මිස්"><figcaption>1-5 ශ්‍රේණි: අහිංසා පාරමී මිස්</figcaption></figure>
-  <figure><img src="work/english.jpg" width="960" height="960" alt="English: ඕශිකා අතුරලිය"><figcaption>English: ඕශිකා අතුරලිය</figcaption></figure>
+  <figure><img src="work/english-bus.jpg" width="960" height="1201" alt="English බස් එක: ඕශිකා අතුරලිය" data-en-alt="English Bus: Oshika Athuraliya"><figcaption data-en="English Bus: Oshika Athuraliya">English බස් එක: ඕශිකා අතුරලිය</figcaption></figure>
+  <figure><img src="work/maths-angle.jpg" width="960" height="1201" alt="Combined Maths: සුපුන් විජේවික්‍රම" data-en-alt="Combined Maths: Supun Wijewickrama"><figcaption data-en="Combined Maths: Supun Wijewickrama">Combined Maths: සුපුන් විජේවික්‍රම</figcaption></figure>
+  <figure><img src="work/history.jpg" width="960" height="1201" alt="ඉතිහාසය: සදමාලි කන්දෙ ආරච්චි" data-en-alt="History: Sadamali Kande Arachchi"><figcaption data-en="History: Sadamali Kande Arachchi">ඉතිහාසය: සදමාලි කන්දෙ ආරච්චි</figcaption></figure>
+  <figure><img src="work/grade-1-5.jpg" width="960" height="960" alt="1-5 ශ්‍රේණි: අහිංසා පාරමී මිස්" data-en-alt="Grades 1-5: Ahinsa Parami"><figcaption data-en="Grades 1-5: Ahinsa Parami">1-5 ශ්‍රේණි: අහිංසා පාරමී මිස්</figcaption></figure>
+  <figure><img src="work/english.jpg" width="960" height="960" alt="English: ඕශිකා අතුරලිය" data-en-alt="English: Oshika Athuraliya"><figcaption data-en="English: Oshika Athuraliya">English: ඕශිකා අතුරලිය</figcaption></figure>
   <figure><img src="work/maths.jpg" width="960" height="1201" alt="A/L Combined Maths: Supun Wijewickrama"><figcaption>A/L Combined Maths: Supun Wijewickrama</figcaption></figure>
 </dialog>
-<dialog id="player" aria-label="අපි හදපු reels">
+<dialog id="player" aria-label="අපි හදපු reels" data-en-aria="Reels we made">
   <div class="feed" tabindex="-1"></div>
   <div class="top"><button class="btn small sound"></button><button class="btn small close">Close</button></div>
-  <div class="steps"><button class="btn small up" aria-label="කලින් reel එක">&#9650;</button><button class="btn small down" aria-label="ඊළඟ reel එක">&#9660;</button></div>
+  <div class="steps"><button class="btn small up" aria-label="කලින් reel එක" data-en-aria="Previous reel">&#9650;</button><button class="btn small down" aria-label="ඊළඟ reel එක" data-en-aria="Next reel">&#9660;</button></div>
 </dialog>
 <img id="reel" src="work/reel.jpg" alt="" hidden>
-<script src="site.js?v=2"></script>
-<script src="reels.js?v=2"></script>
+<script src="lang.js?v=3"></script>
+<script src="nature.js?v=3"></script>
+<script src="site.js?v=3"></script>
+<script src="reels.js?v=3"></script>
 </body>
 </html>

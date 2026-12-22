@@ -8,20 +8,24 @@
   let muted = false, current = -1;
 
   const items = cards.map((card, i) => {
-    const title = card.querySelector('b').textContent, sub = card.querySelector('small').textContent;
     const cover = card.querySelector('img').getAttribute('src');
     const el = document.createElement('article'); el.className = card.dataset.wide === undefined ? '' : 'wide';
     el.innerHTML = `<div class="stage"><video playsinline loop preload="none"></video><i class="pause" hidden></i>
-      <div class="info"><p><b></b><span></span></p><a class="btn small" target="_blank" rel="noopener">මේ වගේ එකක් හදාගන්න</a></div>
+      <div class="info"><p><b></b><span></span></p><a class="btn small" target="_blank" rel="noopener"></a></div>
       <div class="bar"><i></i></div></div>`;
     el.querySelector('.stage').style.setProperty('--cover', `url("${new URL(cover, location.href)}")`);
-    el.querySelector('b').textContent = title;
-    el.querySelector('span').textContent = sub;
-    el.querySelector('a').href = 'https://wa.me/94764206801?text=' + encodeURIComponent(`මට මේ වගේ video එකක් හදාගන්න ඕන: ${title}`);
+    const label = () => {
+      const en = window.lang === 'en', title = card.querySelector('b').textContent;
+      el.querySelector('b').textContent = title;
+      el.querySelector('span').textContent = card.querySelector('small').textContent;
+      el.querySelector('a').textContent = en ? 'Get one like this' : 'මේ වගේ එකක් හදාගන්න';
+      el.querySelector('a').href = 'https://wa.me/94764206801?text=' + encodeURIComponent((en ? 'I would like a video like this: ' : 'මට මේ වගේ video එකක් හදාගන්න ඕන: ') + title);
+      el.querySelector('video').setAttribute('aria-label', title);
+    };
+    label(); addEventListener('langchange', label);
     const video = el.querySelector('video'), bar = el.querySelector('.bar i'), pause = el.querySelector('.pause');
     video.poster = card.dataset.wide === undefined ? cover : '';
     video.src = card.getAttribute('href');
-    video.setAttribute('aria-label', title);
     video.addEventListener('timeupdate', () => { bar.style.transform = `scaleX(${video.currentTime / (video.duration || 1)})`; });
     video.addEventListener('pause', () => { pause.hidden = i !== current || !player.open; });
     video.addEventListener('play', () => { pause.hidden = true; });
@@ -35,7 +39,7 @@
   });
 
   const paint = () => {
-    sound.textContent = muted ? 'Sound on කරන්න' : 'Sound off කරන්න';
+    sound.textContent = window.lang === 'en' ? (muted ? 'Turn sound on' : 'Turn sound off') : (muted ? 'Sound on කරන්න' : 'Sound off කරන්න');
     sound.setAttribute('aria-pressed', String(!muted));
   };
 
@@ -107,7 +111,7 @@
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && current >= 0) items[current].video.pause(); });
 
-  paint();
+  paint(); addEventListener('langchange', paint);
   // A link such as /#reel=ovin-commerce opens that reel.
   const wanted = items.findIndex(x => '#reel=' + x.id === location.hash);
   if (wanted >= 0) open(wanted);
