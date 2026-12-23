@@ -1,0 +1,101 @@
+/* Rawana Robot, the chat helper. --u, colours and fonts come from style.css */
+.bot-box{--ex:0px;--ey:0px;--h:100vh;--b:0px;--panel:#0a2217;--edge:#fff3e229;line-height:1.5}
+.bot-box [hidden]{display:none!important}
+.bot-box button,.bot-box input{font:inherit;color:inherit}
+.bot-box .o{font-family:"Noto Sans Sinhala","Nirmala UI",system-ui,sans-serif;font-size:.94em}
+
+/* The robot on the page */
+.bot-open{position:fixed;z-index:6;right:calc(20*var(--u) + env(safe-area-inset-right));bottom:calc(14*var(--u) + env(safe-area-inset-bottom));width:calc(88*var(--u));height:calc(100*var(--u));padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bot-open .rb{width:100%;height:100%;filter:drop-shadow(0 calc(8*var(--u)) calc(10*var(--u)) #020a06b3)}
+.open .bot-open{visibility:hidden}
+.rb{display:block;overflow:visible}
+.rb g,.rb path,.rb rect{transform-box:fill-box;transform-origin:center}
+.rb .rb-eyes{transform:translate(var(--ex),var(--ey));transition:transform .15s}
+.rb .rb-arm{transform-origin:50% 90%;transform:rotate(24deg)}
+.rb .rb-leaf{transform-origin:50% 100%}
+.bot-say{position:fixed;z-index:6;right:calc(116*var(--u) + env(safe-area-inset-right));bottom:calc(44*var(--u) + env(safe-area-inset-bottom));margin:0;padding:calc(9*var(--u)) calc(15*var(--u));border-radius:calc(16*var(--u)) calc(16*var(--u)) calc(4*var(--u));background:var(--ink);color:#221003;font-weight:600;font-size:calc(16*var(--u));white-space:nowrap;pointer-events:none}
+
+/* Panel */
+#bot{position:fixed;z-index:7;right:calc(20*var(--u) + env(safe-area-inset-right));bottom:calc(20*var(--u) + var(--b));width:calc(390*var(--u));height:min(calc(640*var(--u)),calc(var(--h) - 96*var(--u)));display:flex;flex-direction:column;border:calc(1*var(--u)) solid var(--edge);border-radius:calc(22*var(--u));background:var(--panel);box-shadow:0 calc(24*var(--u)) calc(60*var(--u)) #020a06cc;font-size:calc(16.5*var(--u))}
+.bot-peek{position:absolute;right:calc(26*var(--u));bottom:calc(100% - 9*var(--u));width:calc(82*var(--u));pointer-events:none}
+.bot-peek i{position:absolute;bottom:calc(-5*var(--u));width:calc(15*var(--u));height:calc(19*var(--u));border-radius:calc(8*var(--u));background:linear-gradient(#ffc676,#c9701c)}
+.bot-peek i:nth-of-type(1){left:calc(7*var(--u))}.bot-peek i:nth-of-type(2){right:calc(7*var(--u))}
+.bot-top{display:flex;align-items:center;gap:calc(10*var(--u));padding:calc(16*var(--u)) calc(12*var(--u)) calc(6*var(--u)) calc(18*var(--u))}
+.bot-top p{margin:0 auto 0 0;line-height:1.3}.bot-top b{display:block;font-size:calc(19*var(--u));font-weight:700}
+.bot-top small{color:var(--dim);font-size:calc(15*var(--u))}
+.bot-x{display:grid;place-items:center;flex:none;width:calc(44*var(--u));height:calc(44*var(--u));padding:0;border:0;border-radius:calc(12*var(--u));background:none;cursor:pointer}
+.bot-x svg{width:calc(20*var(--u));stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}
+.bot-x:hover{background:#fff3e21a}
+.bot-lang{display:flex;gap:calc(4*var(--u));margin:calc(4*var(--u)) calc(16*var(--u)) calc(10*var(--u));padding:calc(4*var(--u));border-radius:calc(13*var(--u));background:#04100a}
+.bot-lang button{flex:1;min-height:calc(38*var(--u));padding:0;border:0;border-radius:calc(10*var(--u));background:none;color:var(--dim);font-size:calc(15.5*var(--u));font-weight:600;cursor:pointer}
+.bot-lang button:hover{color:var(--ink)}
+.bot-lang button[aria-pressed=true]{background:#235039;color:var(--ink)}
+
+.bot-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(8*var(--u)) calc(16*var(--u)) calc(16*var(--u));display:flex;flex-direction:column;gap:calc(14*var(--u));scrollbar-width:thin;scrollbar-color:#35664c transparent}
+.bot-log>*{flex:none;overflow-wrap:anywhere}
+.bot-log p{margin:0 0 calc(8*var(--u))}
+.bot-me{align-self:flex-end;max-width:84%;padding:calc(9*var(--u)) calc(15*var(--u));border-radius:calc(17*var(--u)) calc(17*var(--u)) calc(5*var(--u));background:var(--gold);color:#221003;font-weight:600}
+.bot-me p{margin:0}
+.bot-list,.bot-plans{list-style:none;margin:0 0 calc(10*var(--u));padding:0}
+.bot-list li{padding:calc(3*var(--u)) 0 calc(3*var(--u)) calc(18*var(--u));position:relative}
+.bot-list li::before{content:"";position:absolute;left:0;top:calc(11*var(--u));border:solid transparent;border-width:calc(5*var(--u)) 0 calc(5*var(--u)) calc(8*var(--u));border-left-color:var(--gold)}
+.bot-plans{border-radius:calc(14*var(--u));background:#143525;padding:calc(2*var(--u)) calc(14*var(--u))}
+.bot-plans li{display:grid;grid-template-columns:1fr auto;gap:0 calc(12*var(--u));padding:calc(10*var(--u)) 0}
+.bot-plans li+li{border-top:calc(1*var(--u)) solid #fff3e21f}
+.bot-plans b{font-weight:700}.bot-plans strong{color:var(--gold);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bot-plans span:not(.o){grid-column:1/-1;color:var(--dim);font-size:calc(15*var(--u))}
+.bot-plans .bot-h{display:block;padding-top:calc(16*var(--u));color:var(--dim);font-weight:600;font-size:calc(15*var(--u))}
+.bot-links,.bot-next{display:flex;flex-wrap:wrap;gap:calc(8*var(--u))}
+.bot-links a{display:inline-flex;align-items:center;min-height:calc(44*var(--u));padding:0 calc(15*var(--u));border-radius:calc(12*var(--u));border:calc(1.5*var(--u)) solid #fff3e252;color:var(--ink);font-weight:600;text-decoration:none;white-space:pre-wrap}
+.bot-links a:hover{border-color:var(--gold);color:var(--gold)}
+.bot-links a.main{border-color:var(--gold);background:var(--gold);color:#221003}.bot-links a.main:hover{background:#ffc676}
+.bot-next{margin-top:calc(14*var(--u))}
+.bot-next button{min-height:calc(40*var(--u));padding:calc(4*var(--u)) calc(13*var(--u));border:0;border-radius:calc(20*var(--u));background:#1d4630;font-size:calc(15.5*var(--u));cursor:pointer;white-space:pre-wrap}
+.bot-next button:hover{background:#2b6345}
+
+.bot-ask{display:flex;gap:calc(8*var(--u));padding:calc(10*var(--u)) calc(12*var(--u)) calc(12*var(--u));border-top:calc(1*var(--u)) solid var(--edge)}
+.bot-ask input{flex:1;min-width:0;height:calc(48*var(--u));padding:0 calc(15*var(--u));border:calc(1.5*var(--u)) solid #fff3e240;border-radius:calc(13*var(--u));background:#04100a;font-size:calc(17*var(--u))}
+.bot-ask input::placeholder{color:#a9bda4;opacity:1}
+.bot-ask input:focus-visible{outline-offset:0;outline-color:var(--gold)}
+.bot-ask button{display:grid;place-items:center;flex:none;width:calc(48*var(--u));height:calc(48*var(--u));padding:0;border:0;border-radius:calc(13*var(--u));background:var(--gold);cursor:pointer}
+.bot-ask button:hover{background:#ffc676}
+.bot-ask svg{width:calc(20*var(--u));fill:#221003}
+.bot-dots{display:flex;gap:calc(6*var(--u));padding:calc(8*var(--u)) 0}
+.bot-dots i{width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;background:var(--gold)}
+.short .bot-peek,.short .bot-top small{display:none}
+.short .bot-top{padding-top:calc(6*var(--u));padding-bottom:0}
+.short #bot{height:calc(var(--h) - 24*var(--u))}
+
+/* Room on the page, so the robot never sits on a button or on text */
+@media(min-width:761px) and (min-aspect-ratio:2/3){.bot-box:not(.short) #bot{height:min(calc(640*var(--u)),calc(var(--h) - 166*var(--u)))}#all{margin-right:calc(96*var(--u))}#contact .nums{padding-right:calc(110*var(--u))}}
+@media(max-width:760px),(max-aspect-ratio:2/3){
+  .bot-open{right:calc(12*var(--u) + env(safe-area-inset-right));bottom:calc(10*var(--u) + env(safe-area-inset-bottom));width:calc(68*var(--u));height:calc(78*var(--u))}
+  .bot-say{right:calc(86*var(--u) + env(safe-area-inset-right));bottom:calc(30*var(--u) + env(safe-area-inset-bottom))}
+  #bot{left:calc(8*var(--u));right:calc(8*var(--u));width:auto;bottom:calc(8*var(--u) + var(--b))}
+  .low,.side,.right{padding-bottom:calc(92*var(--u) + env(safe-area-inset-bottom))}
+  #top p{margin-top:calc(10*var(--u))}#top .go{margin-top:calc(16*var(--u));row-gap:calc(4*var(--u))}
+  #contact .in{padding-bottom:calc(28*var(--u) + env(safe-area-inset-bottom))}#contact .fine{max-width:calc(100% - 78*var(--u))}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .bot-open .rb{animation:rb-float 4s ease-in-out infinite}
+  .rb .rb-blink{animation:rb-blink 5s infinite}
+  .rb .rb-leaf{animation:rb-sway 3.2s ease-in-out infinite}
+  .rb .rb-arm{animation:rb-wave 7s ease-in-out infinite}
+  .bot-open:hover .rb-arm{animation-duration:1.6s}
+  .think .rb-eyes{animation:rb-look 1s ease-in-out infinite}
+  .talk .rb-mouth{animation:rb-talk .28s ease-in-out 5}
+  #bot{animation:bot-in .28s cubic-bezier(.2,.8,.2,1)}
+  .bot-peek .rb{animation:bot-up .45s .12s cubic-bezier(.2,1.4,.4,1) backwards}
+  .bot-say{animation:bot-in .3s cubic-bezier(.2,.8,.2,1)}
+  .bot-dots i{animation:bot-dot 1s infinite}.bot-dots i:nth-child(2){animation-delay:.15s}.bot-dots i:nth-child(3){animation-delay:.3s}
+}
+@keyframes rb-float{50%{transform:translateY(-5%)}}
+@keyframes rb-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes rb-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+@keyframes rb-wave{0%,72%,100%{transform:rotate(24deg)}77%,87%{transform:rotate(52deg)}82%,92%{transform:rotate(12deg)}}
+@keyframes rb-look{0%,100%{transform:translate(-6px,-3px)}50%{transform:translate(6px,-3px)}}
+@keyframes rb-talk{50%{transform:scaleY(1.7)}}
+@keyframes bot-in{from{opacity:0;transform:translateY(calc(16*var(--u)))}}
+@keyframes bot-up{from{transform:translateY(60%)}}
+@keyframes bot-dot{50%{transform:translateY(calc(-5*var(--u)));opacity:.5}}
