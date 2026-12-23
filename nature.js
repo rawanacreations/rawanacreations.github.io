@@ -58,7 +58,12 @@
     seen = ''; if (still) walk(where());
   });
   const greens = [['#9ccf5a', '#4f8f34'], ['#c9d65f', '#7f9a35'], ['#e6b84a', '#a9772a'], ['#6fb257', '#2f6d36']];
-  const leaves = [];
+  const leaves = [], flakes = [], xmas = root.classList.contains('xmas'); // snow falls in December, see xmas.js
+  const dot = document.createElement('canvas'); dot.width = dot.height = 32;
+  if (xmas) {
+    const d = dot.getContext('2d'), f = d.createRadialGradient(16, 16, 0, 16, 16, 16);
+    f.addColorStop(0, '#fff'); f.addColorStop(.45, '#ffffffd9'); f.addColorStop(1, '#fff0'); d.fillStyle = f; d.fillRect(0, 0, 32, 32);
+  }
   const fresh = first => {
     const near = Math.random();
     return { x: Math.random(), y: first ? Math.random() : -.08, s: 7 + near * near * 17, v: .022 + near * .035,
@@ -71,9 +76,12 @@
     if (nw === w && nh === h) return; // the address bar sliding away is not a new size
     w = nw; h = nh; dpr = Math.min(devicePixelRatio, 1.5, Math.sqrt(1.6e6 / (w * h))); big = tall ? Math.max(1, w / 400) : 1;
     canvas.width = w * dpr; canvas.height = h * dpr;
-    const n = still ? 0 : tall ? 9 : 18;
+    const n = still ? 0 : (tall ? 9 : 18) / (xmas ? 2 : 1) | 0;
     while (leaves.length < n) leaves.push(fresh(true));
     leaves.length = n;
+    const m = still || !xmas ? 0 : tall ? 80 : 190;
+    while (flakes.length < m) { const near = Math.random() ** 2; flakes.push({ x: Math.random(), y: Math.random(), s: 3 + near * 9, v: .035 + near * .07, sway: Math.random() * 6.3, a: .55 + near * .4 }); }
+    flakes.length = m;
   }
 
   function drift(t, dt) {
@@ -91,6 +99,13 @@
       g.beginPath(); g.moveTo(-s * 1.35, 0); g.lineTo(s * .95, 0); g.stroke();
       g.restore();
     });
+    flakes.forEach(f => {
+      f.y += f.v * dt; f.x += (Math.sin(t * .7 + f.sway) * .014 + .004) * dt;
+      if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); }
+      if (f.x > 1.02) f.x = -.02;
+      const s = f.s * big; g.globalAlpha = f.a; g.drawImage(dot, f.x * w - s / 2, f.y * h - s / 2, s, s);
+    });
+    g.globalAlpha = 1;
   }
 
   function frame(now) {

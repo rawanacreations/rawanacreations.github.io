@@ -1,0 +1,22 @@
+/* Christmas decorations, see xmas.js */
+.x-lights{position:fixed;z-index:4;top:calc(74*var(--u));left:0;right:0;height:calc(60*var(--u));font-size:var(--u);pointer-events:none}
+.x-lights svg{display:block;width:100%;height:100%;overflow:visible}
+#top .x-star{position:absolute;top:calc(76*var(--u));height:auto;pointer-events:none;transform-origin:50% 0}
+#top .x-star.a{left:27%;width:calc(74*var(--u))}
+#top .x-star.b{left:47%;width:calc(52*var(--u))}
+.brand svg{overflow:visible}
+.rb-hat{display:none}
+.xmas .rb-hat{display:inline}.xmas .rb-leaf{display:none}
+@media(max-width:760px),(max-aspect-ratio:2/3){
+  .x-lights{top:calc(70*var(--u))}
+  #top .x-star{top:calc(72*var(--u))}
+  #top .x-star.a{left:5%;width:calc(52*var(--u))}
+  #top .x-star.b{left:auto;right:4%;width:calc(38*var(--u))}
+}
+@media(prefers-reduced-motion:no-preference){
+  .x-on{animation:x-on 3.2s ease-in-out infinite}
+  #top .x-star{animation:x-swing 5s ease-in-out infinite}
+  #top .x-star.b{animation-duration:4.2s;animation-delay:-2s}
+}
+@keyframes x-on{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes x-swing{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}

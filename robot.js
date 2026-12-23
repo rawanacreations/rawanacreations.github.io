@@ -45,6 +45,10 @@
       p: [['ආයුබෝවන්! මම Rawana Robot. Posters, reels, websites, ගාණ... ඕන දෙයක් අහන්න.', "Hello! I'm the Rawana Robot. Ask me about posters, reels, websites or prices.", 'Ayubowan! Mama Rawana Robot. Posters, reels, websites, prices... ona deyak ahanna.']],
       next: ['prices', 'web', 'month', 'services', 'contact'],
     },
+    xmas: {
+      p: [['ඔයාටත් පවුලේ අයටත් සුබ නත්තලක්!', 'Merry Christmas to you and your family!', 'Oyatath pawle ayatath suba naththalak!']],
+      next: ['services', 'prices', 'samples'],
+    },
     fine: {
       p: [['මම හොඳින් ඉන්නවා, ස්තූතියි ඇහුවට! ඔයාට මොනවද හදාගන්න ඕන?', "I'm doing well, thanks for asking! What would you like made?", 'Mama hondin innawa, sthuthi ahuwata! Oyata monawada hadaganna ona?']],
       next: ['services', 'prices', 'samples'],
@@ -189,6 +193,7 @@
     robot: 'robot*,bot,ai,are you human,are you real,real person,are you a person,are you a human,who are you,your name,oya kavuda,kavuda oya,kauda,oyage nama,රොබෝ,කවුද,ඔයාගේ නම',
     greet: 'hi,hii,helo*,hey,hai,halo,good morning,good evening,good afternoon,ayubovan*,ආයුබෝවන්,හායි,හෙලෝ,සුභ උදෑ',
     fine: 'how are you,kohomada,kohomada ithin,කොහොමද',
+    xmas: 'christmas*,xmas*,natal*,nattal*,නත්තල්,නත්තල',
     thanks: 'thank*,tnx,thx,ty,istuti*,stuti*,stutiyi,bohoma stuti,ස්තූති,ස්තුති,බොහොම ස්තූති,තෑන්ක්',
     bye: 'bye*,good night,gihin en*,yanava,බායි,ගිහින් එන්න',
     Starter: 'starter*', Business: 'business package*,business plan*,business website*,business eka', Premium: 'premium*',
@@ -247,7 +252,7 @@
     }
     if (plans.length) return plans.slice(0, 2);
     if (topics.length) return has('order') && !has('price') ? ['order'] : topics;
-    return [['robot', 'contact', 'order', 'price', 'free', 'services', 'thanks', 'forwho', 'greet', 'bye', 'fine']
+    return [['xmas', 'robot', 'contact', 'order', 'price', 'free', 'services', 'thanks', 'forwho', 'greet', 'bye', 'fine']
       .find(has) || 'lost'].map(id => ({ price: 'prices', forwho: 'services' })[id] || id);
   }
 
@@ -279,6 +284,7 @@
       <rect x="26" y="35" width="68" height="42" rx="18" fill="url(#${id}s)"/>
       <g class="rb-eyes"><g class="rb-blink"><rect x="41" y="44" width="11" height="17" rx="5.500" fill="#fff3c4"/><rect x="68" y="44" width="11" height="17" rx="5.500" fill="#fff3c4"/></g></g>
       <path class="rb-mouth" d="M53 66c4 5 10 5 14 0" stroke="#ffab3d" stroke-width="3.500" stroke-linecap="round" fill="none"/>
+      <g class="rb-hat"><path d="M31 27C34 9 52-3 70 1c14 3 25 11 29 22l-8 3c-4-5-8-7-12-7l3 9z" fill="#d8322c"/><path d="M70 1c14 3 25 11 29 22l-8 3c-4-5-8-7-12-7C78 11 75 5 70 1z" fill="#a81f22"/><rect x="25" y="21" width="63" height="13" rx="6.500" fill="#fff8ea"/><circle cx="97" cy="27" r="8" fill="#fff8ea"/></g>
     </g></svg>`;
 
   const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text !== undefined) el.textContent = text; return el; };
@@ -297,6 +303,8 @@
   const $ = s => box.querySelector(s);
   const opener = $('.bot-open'), panel = $('#bot'), log = $('.bot-log'), form = $('.bot-ask'), input = form.firstElementChild, say = $('.bot-say');
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const xmas = document.documentElement.classList.contains('xmas');
+  if (xmas) ANSWERS.greet.p.unshift(['සුබ නත්තලක්!', 'Merry Christmas!', 'Suba naththalak!']);
   const phone = matchMedia('(max-width:760px),(max-aspect-ratio:2/3)');
 
   /* ---------- The conversation ---------- */
@@ -374,7 +382,7 @@
     opener.setAttribute('aria-label', t('Robot එක්ක chat කරන්න', 'Chat with the robot', 'Robot ekka chat karanna'));
     $('.bot-lang').setAttribute('aria-label', t('භාෂාව', 'Language', 'Bhashawa'));
     log.setAttribute('aria-label', t('කතාබහ', 'Conversation', 'Kathabaha'));
-    say.replaceChildren(); write(say, t('මොනවද දැනගන්න ඕන?', 'Need any help?', 'Monawada danaganna ona?'));
+    say.replaceChildren(); write(say, xmas ? t('සුබ නත්තලක්!', 'Merry Christmas!', 'Suba naththalak!') : t('මොනවද දැනගන්න ඕන?', 'Need any help?', 'Monawada danaganna ona?'));
     [...$('.bot-lang').children].forEach((b, i) => b.setAttribute('aria-pressed', String(LANGS[i] === lang)));
   }
 
