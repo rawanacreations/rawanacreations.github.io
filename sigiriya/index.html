@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>සීගිරිය 3D | Android app එක බාගන්න</title>
+<meta name="description" content="මුළු සීගිරියම 3D වලින් ෆෝන් එකේ. ඇවිදලා බලන්න, ගල මුදුනට නගින්න. නොමිලේ, internet ඕන නෑ.">
+<link rel="canonical" href="https://rawanacreations.github.io/sigiriya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rawana Creations">
+<meta property="og:title" content="සීගිරිය 3D">
+<meta property="og:description" content="මුළු සීගිරියම 3D වලින් ෆෝන් එකේ. නොමිලේ බාගන්න.">
+<meta property="og:url" content="https://rawanacreations.github.io/sigiriya/">
+<meta property="og:image" content="https://rawanacreations.github.io/sigiriya/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1710">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c1710;--ink:#fff6e4;--dim:#d5dcc6;--gold:#ffb35c}
+*{box-sizing:border-box;margin:0}html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:600 20px/1.55 "Abhaya Libre","Noto Serif Sinhala",serif;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+#top{position:relative;min-height:min(880px,100svh);display:flex;flex-direction:column;isolation:isolate}
+#top:before{content:"";position:absolute;inset:0;z-index:-2;background:url(hero.webp) 30% 0/auto max(100%,69.3vw) no-repeat}
+#top:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg),rgba(12,23,16,.72) 34%,rgba(12,23,16,.05) 66%)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.glass{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:23px;border:1px solid rgba(255,255,255,.42);background:rgba(20,34,28,.42);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);color:var(--ink);font:inherit;font-size:18px;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px rgba(0,0,0,.22)}
+.hero{margin-top:auto;padding:40px 0 34px}
+h1{font-weight:800;font-size:clamp(66px,12vw,148px);line-height:1.02}h1 b,.hot{color:var(--gold);font-weight:800}
+.lead{font-size:clamp(23px,3vw,32px);line-height:1.4;max-width:24em;margin:14px 0 26px}
+.get{display:inline-flex;align-items:center;gap:16px;min-height:78px;padding:6px 42px 6px 32px;border-radius:39px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.15;text-decoration:none;color:#2a1104;background:linear-gradient(#ffb765,#f08436);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 16px 40px rgba(0,0,0,.42)}
+.get:hover{filter:brightness(1.07)}.get:active{transform:scale(.97)}
+.facts{margin-top:16px;color:var(--dim);font-size:19px}
+.warn{margin-top:18px;max-width:34em;padding:14px 20px;border-radius:20px;background:rgba(255,179,92,.16);border:1px solid rgba(255,179,92,.55)}
+[hidden]{display:none!important}
+.shots{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;padding:56px 0 30px}.shots div{display:grid;gap:26px}
+.shots img{display:block;width:100%;height:auto;border-radius:30px;border:6px solid #050705;box-shadow:0 0 0 2px #59645a,0 26px 60px rgba(0,0,0,.45)}
+h2{font-weight:800;font-size:clamp(38px,5.4vw,60px);line-height:1.15;margin:54px 0 20px}
+ol{padding:0;list-style:none;counter-reset:n;display:grid;gap:20px;max-width:760px}ol li{counter-increment:n;position:relative;padding-left:66px;min-height:46px}
+ol li:before{content:counter(n);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;line-height:1;color:#2a1104;background:linear-gradient(#ffffff,#dfe5d8)}
+li b{font-weight:800;font-size:23px;display:block;line-height:1.35}li span,.p{color:var(--dim)}.p{max-width:760px}.p+.p{margin-top:12px}
+.small{font-size:17px}.small a{overflow-wrap:anywhere}code{font:15px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--dim)}
+footer{padding:60px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dim)}
+@media(min-width:1100px) and (min-aspect-ratio:1/1){#top:before{background-position:10% 0}}@media(max-width:900px){#top:before{background:url(hero.webp) 55% 0/auto 74% no-repeat}#top:after{background:linear-gradient(to top,var(--bg) 28%,rgba(12,23,16,.80) 46%,rgba(12,23,16,.05) 68%)}}@media(max-width:720px){.shots{grid-template-columns:1fr;gap:20px;padding-top:34px}.shots>img{width:min(300px,82%);margin:auto}.shots img{border-width:4px;border-radius:22px}.get{width:100%;justify-content:center;padding:6px 20px}}
+</style>
+</head>
+<body>
+<div id="top"><div class="wrap" style="display:flex;flex-direction:column;flex:1">
+  <header><a class="glass" href="../">Rawana Creations</a><button class="glass" id="lang" lang="en">English</button></header>
+  <div class="hero">
+    <h1 data-en="Sigiriya <b>3D</b>">සීගිරිය <b>3D</b></h1>
+    <p class="lead" data-en="All of Sigiriya, on your phone. Walk in through the gate, past the fountains, and climb to the top of the rock.">මුළු සීගිරියම ඔයාගේ ෆෝන් එකේ. දොරටුවෙන් ඇතුල් වෙලා, දිය මල් ළඟින් ඇවිදලා, ගල මුදුනටම නගින්න.</p>
+    <a class="get" id="get" href="https://github.com/rawanacreations/rawanacreations.github.io/releases/download/sigiriya-1.0/Sigiriya-3D.apk"><svg width="38" height="38" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6v21M13.500 18.500L23 28l9.500-9.500M7 38h32"/></svg><span data-en="Download the app">App එක බාගන්න</span></a>
+    <p class="facts" data-en="For Android 7 and newer. 20 MB. Free, no ads.">Android 7 සහ ඊට අලුත් ෆෝන් වලට. 20 MB. නොමිලේ, ads නෑ.</p>
+    <p class="warn" id="inapp" hidden data-en="Is the download not starting? Tap the three dots at the top and choose “Open in browser”, then download it from there.">බාගන්න එක පටන් ගන්නේ නැද්ද? උඩ තියෙන තිත් තුන ඔබලා “Open in browser” තෝරන්න. එතනින් බාගන්න.</p>
+    <p class="warn" id="apple" hidden data-en="This one is only for Android phones. It cannot be installed on an iPhone.">මේක Android ෆෝන් වලට විතරයි. iPhone එකට දාන්න බෑ.</p>
+  </div>
+</div></div>
+<main class="wrap">
+  <div class="shots"><img src="p1.webp" width="520" height="1126" alt="තැනක් තෝරලා විස්තර බලන හැටි" loading="lazy"><div><img src="p2.webp" width="1100" height="508" alt="දිය උයන් මැදින් ඇවිදින හැටි" loading="lazy"><img src="p3.webp" width="1100" height="508" alt="රෑට පේන සීගිරිය" loading="lazy"></div></div>
+  <h2 data-en="How to install it">ෆෝන් එකට දාන හැටි</h2>
+  <ol>
+    <li><b data-en="Download it">බාගන්න</b><span data-en="Tap the orange button. The phone may say “File might be harmful”. It says that for every app from outside the Play Store. Tap “Download anyway”.">තැඹිලි button එක ඔබන්න. ෆෝන් එකෙන් “File might be harmful” කියලා අහන්න පුළුවන්. Play Store එකෙන් පිට ඕනම app එකකට ඒක අහනවා. “Download anyway” ඔබන්න.</span></li>
+    <li><b data-en="Open the file">File එක open කරන්න</b><span data-en="Open Sigiriya-3D.apk from the notification or from Downloads.">Notification එකෙන් හරි Downloads එකෙන් හරි Sigiriya-3D.apk එක ඔබන්න.</span></li>
+    <li><b data-en="Allow it this once">මේ පාරට අවසර දෙන්න</b><span data-en="If it asks, open Settings and turn on “Allow from this source”. You can turn it off again after installing.">ඇහුවොත් Settings එකට ගිහින් “Allow from this source” on කරන්න. App එක දැම්මට පස්සේ ඒක ආයෙත් off කරන්න.</span></li>
+    <li><b data-en="Tap Install">Install ඔබන්න</b><span data-en="If Play Protect offers to scan the app, let it. Then open Sigiriya 3D.">Play Protect එකෙන් scan කරන්නද ඇහුවොත් scan කරන්න දෙන්න. ඊට පස්සේ සීගිරිය 3D open කරන්න.</span></li>
+  </ol>
+  <h2 data-en="Good to know">දැනගන්න</h2>
+  <p class="p" data-en="It works without internet once installed. It asks for no permissions and collects nothing about you.">එකපාරක් දැම්මට පස්සේ internet ඕන නෑ. App එක ෆෝන් එකෙන් කිසිම permission එකක් ඉල්ලන්නේ නෑ, ඔයා ගැන කිසිම දෙයක් එකතු කරන්නෙත් නෑ.</p>
+  <p class="p" data-en="If it feels slow on an older phone, tap Quality and choose a lower one.">පරණ ෆෝන් එකක හිමින් යනවා නම් Quality ඔබලා අඩු එකක් තෝරන්න.</p>
+  <p class="p" data-en="This is the first version. If something does not work on your phone, tell us on the Rawana Creations page, with the name of the phone.">මේ පළවෙනි version එක. ඔයාගේ ෆෝන් එකේ මොකක් හරි වැඩ නැත්නම් ෆෝන් එකේ නමත් එක්ක Rawana Creations page එකට කියන්න.</p>
+  <h2 data-en="What is real and what is guessed">ඇත්ත මොනවද, හිතපු මොනවද</h2>
+  <p class="p" data-en="The place of the moats, ponds, paths and the rock comes from real measurements. The colour of the rock and the frescoes come from real photos. The fine shape of the rock, the trees, the height of the walls on the summit, where the animals stand and all the sounds are our guess.">අගල්, පොකුණු, පාරවල් සහ ගල තියෙන තැන් ඇත්ත මිනුම්වලින් ගත්තා. ගලේ පාටයි බිතු සිතුවම්යි ඇත්ත ෆොටෝවලින් ගත්තා. ගලේ සියුම් හැඩය, ගස්, ගල මුදුනේ බැමිවල උස, සතුන් ඉන්න තැන් සහ සද්ද අපි හිතලා හදපු ඒවා.</p>
+  <footer class="small">
+    <p class="p"><span data-en="Map data">සිතියමේ දත්ත</span>: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). <span data-en="Photos, Wikimedia Commons">ෆොටෝ, Wikimedia Commons</span>: Cherubino, Balou46 (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), Prof Ranga Sai, psychoslave, Maadhil, Andres Larin (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), V. Epiney (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), dronepicr (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). <span data-en="The photos were cut, colour matched and joined. Full list inside the app, under About.">ෆොටෝ කපලා, පාට ගළපලා, එකතු කළා. සම්පූර්ණ විස්තරේ app එකේ “විස්තර” එකේ තියෙනවා.</span> Textures: <a href="https://polyhaven.com">Poly Haven</a>.</p>
+    <p class="p">Sigiriya-3D.apk, version 1.0, SHA-256<br><code id="sha">32fb4546afd3af060541b4c498f3dfe214d7297982a3b6554b5ac3cbe7211e40</code></p>
+  </footer>
+</main>
+<script>
+const ua = navigator.userAgent, $ = s => document.querySelector(s), els = [...document.querySelectorAll('[data-en]')]; els.forEach(e => e.dataset.si = e.innerHTML);
+const set = l => { document.documentElement.lang = l; els.forEach(e => e.innerHTML = e.dataset[l]); $('#lang').textContent = l === 'si' ? 'English' : 'සිංහල'; $('#lang').lang = l === 'si' ? 'en' : 'si'; document.title = l === 'si' ? 'සීගිරිය 3D | Android app එක බාගන්න' : 'Sigiriya 3D | Download the Android app'; };
+$('#lang').onclick = () => set(document.documentElement.lang === 'si' ? 'en' : 'si');
+if (/iPhone|iPad|iPod/.test(ua)) $('#apple').hidden = false; else if (/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|trill|BytedanceWebview/i.test(ua)) $('#inapp').hidden = false;
+</script>
+</body>
+</html>
