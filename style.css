@@ -139,3 +139,12 @@ h1,h2,.in p{text-shadow:0 calc(1*var(--u)) calc(18*var(--u)) #06140d8c}
 .in .price{text-shadow:0 0 calc(70*var(--u)) #ffcf5a55}
 .btn{text-shadow:none}
 @media(min-width:761px) and (min-aspect-ratio:2/3){.in .price{font-size:clamp(calc(84*var(--u)),14.5vw,calc(230*var(--u)))}}
+
+/* Sigiriya 3D: the app and the browser version */
+#app3d{position:relative;z-index:1;padding:calc(30*var(--u)) clamp(calc(18*var(--u)),4vw,calc(56*var(--u))) clamp(calc(70*var(--u)),12vh,calc(130*var(--u)));background:linear-gradient(transparent,var(--bg) calc(90*var(--u)),var(--bg) calc(100% - calc(90*var(--u))),transparent)}
+#app3d .box{position:relative;isolation:isolate;overflow:hidden;border-radius:calc(28*var(--u));min-height:min(calc(620*var(--u)),80svh);display:flex;align-items:flex-end;padding:clamp(calc(22*var(--u)),4vw,calc(56*var(--u)))}
+#app3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;z-index:-2}
+#app3d .box::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#06140df2,#06140d99 40%,transparent 72%)}
+#app3d p{margin:calc(12*var(--u)) 0 0;max-width:30em;color:var(--ink);font-size:clamp(calc(18*var(--u)),1.5vw,calc(22*var(--u)))}
+#app3d .go{display:flex;flex-wrap:wrap;align-items:center;gap:calc(10*var(--u)) calc(26*var(--u));margin-top:calc(22*var(--u))}
+nav .wide{white-space:nowrap}@media(max-width:1180px){nav .wide{display:none}}

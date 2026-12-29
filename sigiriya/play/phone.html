@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<title>සීගිරිය 3D | Rawana Creations</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://rawanacreations.github.io/sigiriya/play/">
+<link rel="icon" href="../icon.png">
+<meta name="theme-color" content="#10261a">
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#10261a}iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0}</style>
+</head>
+<body>
+<iframe title="Sigiriya 3D" allow="autoplay; fullscreen"></iframe>
+<script>
+// Only for phones in "Desktop site" mode (see the first script of index.html): the map in a frame as wide as a phone, enlarged to fill the screen.
+const f = document.querySelector('iframe'), fit = () => { const k = innerWidth > 760 && innerWidth < innerHeight ? innerWidth / 412 : innerHeight > 760 && innerWidth > 1400 ? innerHeight / 412 : 1; f.style.width = innerWidth / k + 'px'; f.style.height = innerHeight / k + 'px'; f.style.transform = k === 1 ? '' : `scale(${k})`; };
+fit(); addEventListener('resize', fit); f.src = './' + location.hash;
+</script>
+</body>
+</html>

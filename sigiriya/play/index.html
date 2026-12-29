@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<title>සීගිරිය 3D | Rawana Creations</title>
+<meta name="description" content="සීගිරියේ සජීවී 3D සිතියමක්. දොරටුවෙන් ඇතුල් වෙලා ගල මුදුනටම ඇවිදින්න. Sigiriya in 3D, walk it in your browser.">
+<link rel="canonical" href="https://rawanacreations.github.io/sigiriya/play/">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta name="theme-color" content="#10261a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rawana Creations">
+<meta property="og:title" content="සීගිරිය 3D">
+<meta property="og:description" content="Browser එකෙන්ම සීගිරියේ ඇවිදින්න.">
+<meta property="og:url" content="https://rawanacreations.github.io/sigiriya/play/">
+<meta property="og:image" content="https://rawanacreations.github.io/sigiriya/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// A phone whose browser is set to "Desktop site" makes every page about 980 px wide, so buttons get tiny. phone.html then shows this page in a phone-sized frame, enlarged.
+if (self !== top) try { const w = top; w.location.href; Object.defineProperty(window, 'devicePixelRatio', { get: () => w.devicePixelRatio * w.innerWidth / innerWidth }); } catch { }
+else if (navigator.maxTouchPoints && innerWidth > 760 && innerWidth / innerHeight < .56) location.replace('phone.html' + location.hash);
+</script>
+<link rel="stylesheet" href="font.css">
+<style>
+:root{color-scheme:dark;--leaf:#10261a;--leaf2:#1b3b29;--line:#3d6049;--ink:#f6f2e4;--soft:#c3d0bd;--wall:#ee7d3b;--wallink:#20100a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--leaf);color:var(--ink);font:500 17px/1.5 "Abhaya Libre","Iskoola Pota","Nirmala UI",Georgia,serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;min-height:30px;padding:2px 11px 1px;border-radius:15px;font-size:16px;font-weight:700;line-height:27px;white-space:nowrap;pointer-events:auto;will-change:transform}
+.lab::after{content:"";position:absolute;left:50%;top:100%;height:10px;width:2px;margin-left:-1px;background:rgba(255,255,255,.55)}
+.lab.v3{font-size:15px;font-weight:600}
+.lab.ka{background:rgba(250,248,240,.82);color:#12261a;text-shadow:none}
+.lab:hover,.lab.sel{background:var(--hot);color:var(--wallink);text-shadow:none;z-index:2}
+#head{position:fixed;left:max(18px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));text-shadow:0 1px 14px rgba(8,22,14,.75),0 0 3px rgba(8,22,14,.6);pointer-events:none}
+h1{margin:0;font-size:clamp(40px,7vw,58px);font-weight:800;line-height:1.05}
+#head p{margin:0;font-size:19px;font-weight:600}
+#head div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#start,#foot{pointer-events:auto;font-weight:800;font-size:19px;padding:6px 22px 4px;border-radius:26px;min-height:48px}
+#foot:hover,#here:hover,#wExit:hover{background:var(--hot2)}
+.carded #head div{display:none}
+#here{margin-top:12px;font-weight:800;padding:4px 20px 2px;border-radius:22px}
+.walking #head,.walking #bar,.walking #note,.walking #labels{display:none}
+.walking #view{cursor:crosshair}
+#walk{position:fixed;inset:0;pointer-events:none;z-index:2}
+#walk button,#mini{pointer-events:auto}
+#walk p{margin:0;font-weight:700;text-shadow:0 1px 8px rgba(6,16,10,.95),0 0 3px rgba(6,16,10,.9)}
+#wMap{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:min(300px,46vw)}
+#mini{width:158px;height:158px;border-radius:50%;border:4px solid rgba(255,255,255,.3);box-shadow:0 0 0 1px rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.45),0 8px 26px rgba(3,10,7,.3);display:block;cursor:pointer;background:#4c5a30}
+#mini:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#wCount{margin-top:8px!important;font-size:20px}#wNear{font-size:17px;line-height:1.3}
+#wExit{position:absolute;right:max(16px,env(safe-area-inset-right));top:calc(max(16px,env(safe-area-inset-top)) + 54px);display:flex;align-items:center;gap:8px;font-weight:800;border-radius:22px;padding:3px 18px 1px 13px}
+#panel{z-index:6}
+#wTools{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:8px}
+#wTools button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+#wTools [aria-pressed=true]{background:var(--on);color:#12261a;text-shadow:none}
+#wTools #wJump,#stick{display:none}
+#wToast{position:absolute;left:50%;top:17%;transform:translateX(-50%);max-width:calc(100vw - 40px);width:max-content;font-size:30px;line-height:1.2;text-align:center}
+#wAct{position:absolute;left:50%;top:68%;transform:translateX(-50%);max-width:calc(100vw - 40px);width:max-content;display:flex;align-items:center;gap:10px;border-radius:24px;padding:4px 18px 2px 10px;font-weight:700;line-height:1.25;text-align:start}
+kbd{font:700 15px/24px "Abhaya Libre",serif;background:var(--ink);color:var(--leaf);border-radius:6px;min-width:26px;text-align:center;flex:none}
+#walk #wHelp{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(660px,calc(100vw - 190px));border-radius:22px;padding:9px 20px 7px;text-align:center;font-weight:500}
+#wHelp b{font-weight:800;color:#ffb183}
+.carded #wHelp{display:none}
+.walking #card{bottom:max(16px,env(safe-area-inset-bottom))}
+#bino{position:absolute;inset:0;--r:37vmin;--o:25vmin}
+#bino::before{content:"";position:absolute;inset:0;background:#000;-webkit-mask-image:radial-gradient(circle var(--r) at calc(50% - var(--o)) 50%,transparent 97.500%,#000 100%),radial-gradient(circle var(--r) at calc(50% + var(--o)) 50%,transparent 97.500%,#000 100%);mask-image:radial-gradient(circle var(--r) at calc(50% - var(--o)) 50%,transparent 97.500%,#000 100%),radial-gradient(circle var(--r) at calc(50% + var(--o)) 50%,transparent 97.500%,#000 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media(max-aspect-ratio:3/4){#bino{--r:46vw;--o:3vw}}
+#bino:not([hidden])~#wHelp,#bino:not([hidden])~#wAct{display:none}
+#bRead{position:absolute;left:50%;top:calc(50% + var(--r) - 62px);transform:translateX(-50%);font-weight:700;font-size:19px;white-space:pre;text-shadow:0 0 6px #000,0 0 2px #000}
+#map{position:absolute;inset:0;pointer-events:auto;background:rgba(6,16,10,.82);display:grid;place-content:center;justify-items:center;gap:10px;z-index:5;padding:16px}
+#mapC{width:min(94vw,calc(74vh * 1.337));aspect-ratio:1150/860;border-radius:14px;cursor:pointer;display:block}
+#mapX{font-weight:800;border-radius:22px;padding:4px 26px 2px}
+.touch #wTools #wJump{display:grid}.touch #wAct kbd{display:none}.touch #wAct{padding-left:18px}
+.touch #stick{display:block;position:absolute;left:92px;top:calc(100% - 104px);width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:linear-gradient(180deg,#fff,rgba(255,255,255,.72));box-shadow:0 3px 10px rgba(3,10,7,.35),inset 0 -2px 4px rgba(20,50,34,.18)}
+.touch.carded #stick{display:none}
+#side{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;gap:8px}
+#side button{border-radius:22px;padding:3px 17px 1px;font-weight:700}
+#bar button:hover,.tabs button:hover,#items button:hover,#x:hover{background:rgba(255,255,255,.13)}
+#panel{position:fixed;right:max(16px,env(safe-area-inset-right));top:calc(max(16px,env(safe-area-inset-top)) + 54px);width:min(340px,calc(100vw - 32px));max-height:min(560px,calc(100% - 170px));border-radius:28px;padding:14px;display:flex;flex-direction:column;gap:10px;z-index:4}
+#find::placeholder{color:#d5dfd0;opacity:1}#find{flex:none;width:100%;height:46px;border:1px solid rgba(255,255,255,.3);background:rgba(4,14,9,.42);border-radius:23px;padding:4px 14px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:25px;background:rgba(4,14,9,.38)}
+.tabs button{border-radius:22px;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--on);color:#12261a;text-shadow:none}
+#items{overflow-y:auto;display:grid;align-content:start}
+#items button{text-align:start;padding:7px 12px 5px;border-radius:14px;font-weight:700;font-size:18px;line-height:1.25}
+#items small{display:block;font-weight:500;font-size:15px;color:var(--soft)}
+#card{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);width:min(430px,calc(100vw - 32px));border-radius:30px;padding:20px 22px 18px;z-index:3}
+#card h2{margin:0 44px 0 0;font-size:29px;font-weight:800;line-height:1.15}
+#cAlt{margin:0;color:var(--soft);font-size:17px}
+#cText{margin:9px 0 0;font-size:18.5px;line-height:1.45}
+#x{position:absolute;right:8px;top:8px;width:44px;border-radius:22px}#x svg{display:block;margin:auto}
+#steps{margin-top:14px}
+#track{height:4px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}#prog{display:block;height:100%;background:var(--wall);transition:width .5s}
+#steps div:last-child{display:flex;align-items:center;gap:10px;margin-top:12px}
+#count{flex:1;text-align:center;color:var(--soft)}
+#prev,#next{padding:4px 22px 2px;border-radius:22px;font-weight:800;background:rgba(255,255,255,.14)}
+#prev:disabled{opacity:.35;cursor:default}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-radius:28px;padding:5px;z-index:2}
+#bar::-webkit-scrollbar{display:none}
+#bar button{position:relative;flex:none;border-radius:22px;padding:3px 15px 1px;font-weight:700;white-space:nowrap}
+#bar i{flex:none;width:1px;background:rgba(255,255,255,.3);margin:9px 5px}
+#bar [aria-pressed=true]{background:var(--on);color:#12261a;text-shadow:none}#bar [data-time][aria-pressed=true]{background:none}
+#pill{position:absolute;left:0;top:0;border-radius:22px;background:var(--on);box-shadow:inset 0 1px 1px #fff,0 2px 8px rgba(3,10,7,.25);pointer-events:none}#pill.on{transition:transform .45s cubic-bezier(.3,1.35,.45,1),width .3s}
+#note{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px);margin:0;width:max-content;max-width:calc(100vw - 32px);border-radius:20px;padding:6px 18px 4px;text-align:center;font-weight:600;pointer-events:none}
+.carded #note{display:none}
+dialog{border:0;border-radius:32px;color:var(--ink);width:min(620px,calc(100vw - 28px));max-height:calc(100% - 40px);padding:24px 26px 20px;overflow:auto}
+dialog::backdrop{background:rgba(6,16,10,.6)}
+dialog h2{margin:0 0 8px;font-size:30px;line-height:1.1}dialog h3{margin:18px 0 4px;font-size:21px}dialog p{margin:0 0 8px}dialog ul{margin:6px 0 16px;padding-left:20px}dialog a{color:#ffb183}
+dialog button{font-weight:800;border-radius:22px;padding:4px 26px 2px}
+#load{position:fixed;inset:0;z-index:9;background:linear-gradient(#335f9a 0,#d99a6a 62%,#f4c388 74%);display:grid;place-items:end center;transition:opacity .8s;overflow:hidden}
+#load.done{opacity:0;pointer-events:none}
+#load svg{position:absolute;inset:auto 0 0 0;width:100%;height:72%}
+#load div{position:relative;text-align:center;padding:0 20px 11vh;width:min(420px,100%)}
+#load h1{font-size:58px}#load p{margin:4px 0 16px;font-size:19px}
+#load b{display:block;height:6px;border-radius:3px;background:rgba(246,242,228,.25);overflow:hidden}#load i{display:block;height:100%;width:100%;transform:scaleX(.02);transform-origin:0 50%;background:var(--wall);transition:transform .25s}
+@media(max-width:640px){
+#side button{padding:3px 13px 1px}#head p{font-size:17px}#start,#foot{font-size:18px;padding:5px 17px 3px}
+.walking #lang{display:none}#mini{width:112px;height:112px}#wCount{font-size:18px}#wNear{font-size:16px}#wToast{font-size:25px;top:30%}#wTools button{width:48px;height:48px}
+#walk #wHelp{bottom:180px;max-width:calc(100vw - 100px);left:16px;transform:none}#wAct{top:52%}
+.walking #card{bottom:max(10px,env(safe-area-inset-bottom));right:72px}
+#card{left:10px;right:10px;width:auto;padding:16px 18px 14px;border-radius:26px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px)}#card h2{font-size:25px}#cText{font-size:17px;max-height:27vh;overflow-y:auto}
+#bar{left:10px;right:10px;transform:none;max-width:none}
+}
+#qbox{width:min(400px,calc(100vw - 24px))}#qbox div{display:grid;gap:8px;margin:14px 0 12px}#qbox p{margin:0;font-size:16px}#qbox button{background:rgba(255,255,255,.14);color:var(--ink);font-weight:700;font-size:19px;min-height:50px;border-radius:25px;box-shadow:inset 0 1px 1px -.3px rgba(255,255,255,.6)}#qbox button[aria-pressed=true]{background:var(--on);color:#12261a}
+/* glass: the picture behind shows through, softened and a little darker so the words stay easy to read */
+:root{--dim:.68;--frost:blur(9px) saturate(1.75) brightness(var(--dim));--shine:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.045) 40%,rgba(255,255,255,.03) 65%,rgba(255,255,255,.12));--glass:var(--shine),rgba(12,28,20,.3);--on:linear-gradient(180deg,rgba(255,255,255,.96),rgba(244,247,243,.84));
+--hot:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%,rgba(255,255,255,.1)),rgba(248,122,44,.9);--hot2:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 45%,rgba(255,255,255,.22)),rgba(255,140,74,.92);
+--rim:inset 0 1.5px 1px -.5px rgba(255,255,255,.85),inset 0 -1.2px 1px -.4px rgba(255,255,255,.5),inset 1.2px 0 1px -.6px rgba(255,255,255,.5),inset -1.2px 0 1px -.6px rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.2),0 8px 28px rgba(3,10,7,.28)}
+#bar,#side button,#start,#foot,#note,#card,#panel,#wExit,#wAct,#wHelp,#wTools button,#stick,.lab,dialog,#mapX{background:var(--glass);box-shadow:var(--rim)}
+#bar,#side button,#start,#foot,#note,#card,#panel,#wExit,#wAct,#wHelp,#wTools button,dialog{-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+#bar,#side button,#start,#note,#card,#panel,#wAct,#wHelp,#wTools button,.lab,dialog{text-shadow:0 1px 3px rgba(3,12,7,.6)}
+#foot,#here,#wExit,#mapX,#next,dialog button{background:var(--hot);color:var(--wallink);text-shadow:none;box-shadow:var(--rim)}#prev{box-shadow:inset 0 1px 1px -.3px rgba(255,255,255,.6),inset 0 -1px 1px -.4px rgba(255,255,255,.3)}
+#card,#panel{--dim:.52;--glass:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 90px,rgba(255,255,255,.02)),rgba(12,28,20,.42);--frost:blur(18px) saturate(1.7) brightness(var(--dim));background:var(--glass)}
+dialog{--glass:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 120px),rgba(12,28,20,.66);--frost:blur(26px) saturate(1.6) brightness(.6);background:var(--glass)}
+.lab{--glass:var(--shine),rgba(12,28,20,.6);background:var(--glass);box-shadow:inset 0 1.2px .8px -.4px rgba(255,255,255,.8),inset 0 -1px .8px -.4px rgba(255,255,255,.4),0 3px 12px rgba(3,10,7,.25)}
+#stick{--glass:radial-gradient(circle,rgba(255,255,255,.04) 55%,rgba(255,255,255,.2)),rgba(12,28,20,.2);background:var(--glass)}
+#panel small,#cAlt,#count{color:#dfe8da}
+button{transition:scale .35s cubic-bezier(.3,1.6,.5,1),background-color .2s}button:active{scale:.94}
+.low{--frost:blur(7px) saturate(1.6) brightness(var(--dim))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--shine),rgba(14,34,23,.86)}#card,#panel,dialog{--glass:rgba(14,34,23,.95)}}
+@media(prefers-reduced-transparency:reduce){:root{--glass:#12291c;--frost:none}#card,#panel,dialog,.lab{--glass:#12291c}}
+/* a phone held sideways: little height, so the round buttons stand in two columns */
+@media(max-height:500px){#mini{width:112px;height:112px}#wCount{font-size:18px}#wNear{font-size:16px}#wTools{grid-template-columns:48px 48px}#wTools button{width:48px;height:48px}#wTools #wJump{grid-column:2}#wAct{top:56%}#panel{max-height:calc(100% - 90px);gap:6px;padding:10px}.walking #card{right:auto;left:210px;bottom:10px}#card{max-height:calc(100% - 90px);overflow-y:auto}#cText{max-height:none}#wToast{top:26%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Sigiriya 3D"></canvas>
+<div id="labels"></div>
+<header id="head"><h1 data-t="title">සීගිරිය</h1><p data-t="sub">සජීවී 3D සිතියම</p><div><button id="foot" data-t="foot">ඇවිදලා බලමු</button><button id="start" data-t="start">උඩටම නගිමු</button></div></header>
+<div id="side"><button id="lang" lang="en">English</button><button id="listBtn" aria-expanded="false" aria-controls="panel" data-t="places">තැන් සහ සතුන්</button></div>
+<section id="panel" hidden>
+  <input id="find" type="search" autocomplete="off" placeholder="තැනක් හොයන්න">
+  <div class="tabs"><button data-tab="p" aria-pressed="true" data-t="p">තැන්</button><button data-tab="a" aria-pressed="false" data-t="a">සතුන්</button></div>
+  <div id="items"></div>
+</section>
+<section id="card" hidden aria-live="polite">
+  <button id="x" aria-label="වහන්න"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  <h2 id="cName"></h2><p id="cAlt"></p><p id="cText"></p><button id="here" data-t="here">මෙතනට ඇවිදින්න</button>
+  <div id="steps" hidden><div id="track"><span id="prog"></span></div><div><button id="prev"></button><span id="count"></span><button id="next"></button></div></div>
+</section>
+<p id="note" hidden></p>
+<nav id="bar">
+  <button data-time="morning" data-t="morning">උදේ</button><button data-time="day" data-t="day">දවල්</button><button data-time="evening" data-t="evening">හවස</button><button data-time="night" data-t="night">රෑ</button><i></i>
+  <button id="rain" data-t="rain">වැස්ස</button><button id="pipes" data-t="pipes">යට දිය නළ</button><button id="names" data-t="names">නම්</button><i></i>
+  <button id="home" data-t="home">මුළු සිතියම</button><button id="qual" data-t="qual" hidden>Quality</button><button id="about" data-t="about">විස්තර</button><button onclick="location.href='../'" aria-label="Android app">App</button>
+</nav>
+<div id="walk" hidden>
+  <div id="bino" hidden><span id="bRead"></span></div>
+  <button id="wExit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3L4 8l5.5 5"/></svg><span></span></button>
+  <div id="wMap"><canvas id="mini" role="button" tabindex="0"></canvas><p id="wCount"></p><p id="wNear"></p></div>
+  <p id="wToast" role="status" hidden></p>
+  <button id="wAct" hidden><kbd>E</kbd><span id="wActT"></span></button>
+  <p id="wHelp"></p>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="wTools">
+    <button id="wBino" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="7" cy="17" r="4.6"/><circle cx="19" cy="17" r="4.6"/><path d="M3 14.5L6.5 5h4v10M23 14.5L19.500 5h-4v10M10.500 9h5M11.500 16h3"/></svg></button>
+    <button id="wTorch" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 11h10l-2 4v8h-6v-8zM8 11V8h10v3M13 2v2M6.500 3.500L8 5M19.500 3.500L18 5"/></svg></button>
+    <button id="wTime"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="13" r="4.500"/><path d="M13 2.500v3M13 20.500v3M2.500 13h3M20.500 13h3M5.600 5.600l2 2M18.400 18.400l2 2M5.600 20.400l2-2M18.400 7.600l2-2"/></svg></button>
+    <button id="wSound" aria-pressed="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v6h4l6 5V5l-6 5zM18 9.500q2.500 3.500 0 7M21 6.500q5 6.500 0 13"/></svg></button>
+    <button id="wJump"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l8-9 8 9M13 7v14"/></svg></button>
+  </div>
+  <section id="map" hidden><button id="mapX" data-t="close">වහන්න</button><p id="mapNote"></p><canvas id="mapC"></canvas></section>
+</div>
+<dialog id="qbox"><h2 data-t="qT"></h2><div><button data-q="" data-t="qA"></button><button data-q="low" data-t="qL"></button><button data-q="mid" data-t="qM"></button><button data-q="high" data-t="qH"></button></div><p data-t="qN"></p></dialog>
+<dialog id="info">
+  <div data-l="si"><h2>මේ සිතියම ගැන</h2>
+  <p>අගල්, පොකුණු, පාරවල්, වැව සහ ගලේ පිහිටීම OpenStreetMap එකේ ඇත්ත මිනුම්වලින් ගත්තා. පොළවේ උස් පහත් බව satellite දත්තවලින්. ගල මුදුනේ සහ උයන්වල සැලැස්ම satellite පින්තූර සහ ෆොටෝ බලලා ඇන්දා.</p>
+  <h3>හිතලා ඇඳපු දේවල්</h3><p>ගලේ සියුම් හැඩය (ෆොටෝ 8ක් එක්ක ගළපලා හැදුවා), ගල මුදුනේ බැමිවල උස, ගස්, ලෙන්වල පෙනුම, වංගු පඩිපෙළ තියෙන හරියටම තැන සහ කැටපත් පවුරේ එයට යන දොරවල්, යට දිය නළ යන හරියටම පාර, සතුන් ඉන්න තැන්. ගඩොල්, ගල්, පස්, තණකොළ සහ ගස්වල පෙනුම Poly Haven එකේ නොමිලේ දෙන ඇත්ත ෆොටෝ සහ 3D ආකෘතිවලින් ගත්තා. ඒවා සීගිරියෙන් ගත්ත ඒවා නෙවෙයි, ඒ නිසා ගස් වර්ග මෙහේ කැලේ තියෙන ඒවාමත් නෙවෙයි. කුරුල්ලන්ගේ, වතුරේ සහ හුළඟේ සද්දත් computer එකෙන් හදපු ඒවා, ඇත්ත තැන record කරපුවා නෙවෙයි.</p>
+  <h3>ගලේ සහ මුදුනේ ෆොටෝ</h3><p>ගලේ පාට, ඉරි තැලුම් සහ මුදුනේ පොළව ඇත්ත සීගිරියේ ෆොටෝ 8කින් ගත්තා, ඔක්කොම Wikimedia Commons එකෙන්. ගත්තේ psychoslave, Maadhil සහ Andres Larin (Saaremees) (CC BY-SA 4.0), Balou46 (CC BY-SA 3.0), V. Epiney (CC BY-SA 2.0), dronepicr (ෆොටෝ 3ක්, CC BY 2.0). ෆොටෝ කපලා, පාට ගළපලා, 3D ගල වටේට එකතු කළා. ෆොටෝවල පේන්නේ නැති කොටස් ගලේ වෙන තැන්වලින් computer එකෙන් පිරෙව්වා. එකතු කරපු පින්තූරය CC BY-SA 4.0 යටතේ පාවිච්චි කරන්න පුළුවන්.</p>
+   <h3>බිතු සිතුවම්</h3><p>මේවා ඇත්ත සීගිරි සිතුවම්වල ෆොටෝ. ගත්තේ Cherubino (Wikimedia Commons, CC BY-SA 3.0). නාග පෙණ ලෙනේ සිතුවමේ ෆොටෝ එක ගත්තේ Prof Ranga Sai (CC BY-SA 4.0). ෆොටෝ කපලා, පාට ගළපලා, එක බිත්තියක් විදිහට එකතු කළා. ෆොටෝ අතර හිස් බදාම කොටස් computer එකෙන් පිරෙව්වා. මේ බිත්තියේ රූප 16ක් විතර තියෙනවා, ඉතුරු ඒවායේ ෆොටෝ නෑ. එකතු කරපු පින්තූරත් ඒ licence එකෙන්ම පාවිච්චි කරන්න පුළුවන්.</p>
+  <h3>තොරතුරු ගත්ත තැන්</h3></div>
+  <div data-l="en" hidden><h2>About this map</h2>
+  <p>The moats, ponds, paths, tank and the position of the rock come from real OpenStreetMap measurements, and the ground heights from satellite terrain data. The summit and garden plan was drawn by looking at satellite pictures and photos.</p>
+  <h3>What is an artist's guess</h3><p>The fine shape of the rock (fitted to eight photos), the height of the walls on the summit, the trees, the look of the caves, the exact spot of the spiral stairs and their doorways in the Mirror Wall, the exact line of the buried conduits and where the animals stand. The look of the brick, stone, soil, grass and trees comes from free photo textures and 3D models by Poly Haven. They were not made at Sigiriya, so the trees are not the exact species of this forest. The sounds of birds, water and wind are made by the computer, not recorded at the site.</p>
+  <h3>Photos of the rock and summit</h3><p>The colours and streaks of the rock and the ground on the summit come from eight photos of the real Sigiriya, all from Wikimedia Commons, by psychoslave, Maadhil and Andres Larin (Saaremees) (CC BY-SA 4.0), Balou46 (CC BY-SA 3.0), V. Epiney (CC BY-SA 2.0) and dronepicr (three photos, CC BY 2.0). For this map the photos were cut, matched in colour and joined around the 3D rock. Parts that no photo shows were filled by computer with rock from other places. The joined picture may be used under CC BY-SA 4.0.</p>
+   <h3>The frescoes</h3><p>These are photos of the real Sigiriya paintings, taken by Cherubino (Wikimedia Commons, CC BY-SA 3.0). The photo of the Cobra Hood painting is by Prof Ranga Sai (CC BY-SA 4.0). For this map the photos were cut, matched in colour and joined into one wall, and the empty plaster between them was filled in by computer. About 16 figures are shown, not every one that survives. The joined pictures may be used under the same licences.</p>
+  <h3>Sources</h3></div>
+  <ul id="src"></ul><button data-close data-t="close">වහන්න</button>
+</dialog>
+<div id="load"><svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#8c6a63" d="M0 330q120-50 230-20t210-10 230 14 330-24v210H0z"/><path fill="#4d2f2a" d="M352 360l10-86-14-62 16-60 38-22 74-10 96 6 70 14 28 40-10 62 18 60-8 62z"/><path fill="#6d4133" d="M352 360l10-86-14-62 16-60 38-22 40-6-14 92 18 60-12 86z"/><path fill="#10261a" d="M0 392q60-40 110-14t96-18 90 12 92-26 100 16 104-16 98 22 92-20 106 20 112-10v142H0z"/></svg><div><h1>සීගිරිය</h1><p data-t="load">ගල, උයන්, වතුර මල් හැදෙනවා…</p><b><i></i></b></div></div>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="data.js"></script><script src="rock.js"></script>
+<script src="plants.js"></script><script src="world.js"></script>
+<script src="pics.js"></script><script src="bodies.js"></script>
+<script src="flesh.js"></script>
+<script src="life.js"></script>
+<script src="near.js"></script>
+<script src="sound.js"></script>
+<script src="walk.js"></script>
+<script src="app.js"></script><script src="glass.js"></script>
+</body>
+</html>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>සීගිරිය 3D | Android app එක බාගන්න</title>
-<meta name="description" content="මුළු සීගිරියම 3D වලින් ෆෝන් එකේ. ඇවිදලා බලන්න, ගල මුදුනට නගින්න. නොමිලේ, internet ඕන නෑ.">
+<title>සීගිරිය 3D | Rawana Creations</title>
+<meta name="description" content="මුළු සීගිරියම 3D වලින් ෆෝන් එකේ. ඇවිදලා බලන්න, ගල මුදුනට නගින්න. Android app එකෙන් හරි browser එකෙන් හරි. නොමිලේ.">
 <link rel="canonical" href="https://rawanacreations.github.io/sigiriya/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rawana Creations">
 <meta property="og:title" content="සීගිරිය 3D">
-<meta property="og:description" content="මුළු සීගිරියම 3D වලින් ෆෝන් එකේ. නොමිලේ බාගන්න.">
+<meta property="og:description" content="මුළු සීගිරියම 3D වලින්. App එකෙන් හරි browser එකෙන් හරි ඇවිදලා බලන්න. නොමිලේ.">
 <meta property="og:url" content="https://rawanacreations.github.io/sigiriya/">
 <meta property="og:image" content="https://rawanacreations.github.io/sigiriya/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 h1{font-weight:800;font-size:clamp(66px,12vw,148px);line-height:1.02}h1 b,.hot{color:var(--gold);font-weight:800}
 .lead{font-size:clamp(23px,3vw,32px);line-height:1.4;max-width:24em;margin:14px 0 26px}
 .get{display:inline-flex;align-items:center;gap:16px;min-height:78px;padding:6px 42px 6px 32px;border-radius:39px;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.15;text-decoration:none;color:#2a1104;background:linear-gradient(#ffb765,#f08436);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 16px 40px rgba(0,0,0,.42)}
-.get:hover{filter:brightness(1.07)}.get:active{transform:scale(.97)}
+.acts{display:flex;flex-wrap:wrap;gap:16px 18px}.get.alt{color:var(--ink);background:rgba(20,34,28,.5);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 30px rgba(0,0,0,.3)}.get:hover{filter:brightness(1.07)}.get:active{transform:scale(.97)}
 .facts{margin-top:16px;color:var(--dim);font-size:19px}
 .warn{margin-top:18px;max-width:34em;padding:14px 20px;border-radius:20px;background:rgba(255,179,92,.16);border:1px solid rgba(255,179,92,.55)}
 [hidden]{display:none!important}
@@ -45,7 +45,9 @@ ol li:before{content:counter(n);position:absolute;left:0;top:0;width:46px;height
 li b{font-weight:800;font-size:23px;display:block;line-height:1.35}li span,.p{color:var(--dim)}.p{max-width:760px}.p+.p{margin-top:12px}
 .small{font-size:17px}.small a{overflow-wrap:anywhere}code{font:15px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--dim)}
 footer{padding:60px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dim)}
-@media(min-width:1100px) and (min-aspect-ratio:1/1){#top:before{background-position:10% 0}}@media(max-width:900px){#top:before{background:url(hero.webp) 55% 0/auto 74% no-repeat}#top:after{background:linear-gradient(to top,var(--bg) 28%,rgba(12,23,16,.80) 46%,rgba(12,23,16,.05) 68%)}}@media(max-width:720px){.shots{grid-template-columns:1fr;gap:20px;padding-top:34px}.shots>img{width:min(300px,82%);margin:auto}.shots img{border-width:4px;border-radius:22px}.get{width:100%;justify-content:center;padding:6px 20px}}
+@media(min-width:1100px) and (min-aspect-ratio:1/1){#top:before{background-position:10% 0}}@media(max-width:900px){#top:before{background:url(hero.webp) 55% 0/auto max(60%,53vw) no-repeat}#top:after{background:linear-gradient(to top,var(--bg) 41%,rgba(12,23,16,.78) 55%,rgba(12,23,16,.05) 74%)}}@media(max-width:720px){.shots{grid-template-columns:1fr;gap:20px;padding-top:34px}.shots>img{width:min(300px,82%);margin:auto}.shots img{border-width:4px;border-radius:22px}.get{width:100%;justify-content:center;padding:6px 20px}}
+/* a phone in Desktop site mode: about 980 px wide but tall */
+@media(min-width:761px) and (max-aspect-ratio:14/25){body{zoom:1.9}.wrap{width:calc(100% - 40px)}.shots{grid-template-columns:1fr}.shots>img{width:300px;margin:auto}#top{min-height:0;padding-top:300px}header{position:absolute;top:0;left:20px;right:20px}#top:before{background:url(hero.webp) 55% 0/auto 460px no-repeat}#top:after{background:linear-gradient(to bottom,rgba(12,23,16,.05) 240px,rgba(12,23,16,.8) 400px,var(--bg) 460px)}h1{font-size:84px}.lead{font-size:24px}.get{font-size:28px;width:100%;justify-content:center}h2{font-size:42px}}
 </style>
 </head>
 <body>
@@ -53,16 +55,17 @@ footer{padding:60px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dim)}
   <header><a class="glass" href="../">Rawana Creations</a><button class="glass" id="lang" lang="en">English</button></header>
   <div class="hero">
     <h1 data-en="Sigiriya <b>3D</b>">සීගිරිය <b>3D</b></h1>
-    <p class="lead" data-en="All of Sigiriya, on your phone. Walk in through the gate, past the fountains, and climb to the top of the rock.">මුළු සීගිරියම ඔයාගේ ෆෝන් එකේ. දොරටුවෙන් ඇතුල් වෙලා, දිය මල් ළඟින් ඇවිදලා, ගල මුදුනටම නගින්න.</p>
-    <a class="get" id="get" href="https://github.com/rawanacreations/rawanacreations.github.io/releases/download/sigiriya-1.0/Sigiriya-3D.apk"><svg width="38" height="38" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6v21M13.500 18.500L23 28l9.500-9.500M7 38h32"/></svg><span data-en="Download the app">App එක බාගන්න</span></a>
-    <p class="facts" data-en="For Android 7 and newer. 20 MB. Free, no ads.">Android 7 සහ ඊට අලුත් ෆෝන් වලට. 20 MB. නොමිලේ, ads නෑ.</p>
+    <p class="lead" data-en="All of Sigiriya, in 3D. Walk in through the gate, past the fountains, and climb to the top of the rock.">මුළු සීගිරියම 3D වලින්. දොරටුවෙන් ඇතුල් වෙලා, දිය මල් ළඟින් ඇවිදලා, ගල මුදුනටම නගින්න.</p>
+    <div class="acts"><a class="get" id="get" href="https://github.com/rawanacreations/rawanacreations.github.io/releases/download/sigiriya-1.0/Sigiriya-3D.apk"><svg width="38" height="38" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6v21M13.500 18.500L23 28l9.500-9.500M7 38h32"/></svg><span data-en="Download the app">App එක බාගන්න</span></a>
+    <a class="get alt" id="play" href="play/"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M8 4.500v23a1.500 1.500 0 0 0 2.300 1.300l18-11.500a1.500 1.500 0 0 0 0-2.600l-18-11.500A1.500 1.500 0 0 0 8 4.500z"/></svg><span data-en="Play in the browser">Browser එකෙන් බලන්න</span></a></div>
+    <p class="facts" data-en="App: Android 7 and newer, 20 MB.<br>Browser: iPhone and computer too, 6-17 MB.<br>Free, no ads.">App: Android 7 සිට අලුත් ෆෝන්, 20 MB.<br>Browser: iPhone, computer වලත්, 6-17 MB.<br>නොමිලේ, ads නෑ.</p>
     <p class="warn" id="inapp" hidden data-en="Is the download not starting? Tap the three dots at the top and choose “Open in browser”, then download it from there.">බාගන්න එක පටන් ගන්නේ නැද්ද? උඩ තියෙන තිත් තුන ඔබලා “Open in browser” තෝරන්න. එතනින් බාගන්න.</p>
-    <p class="warn" id="apple" hidden data-en="This one is only for Android phones. It cannot be installed on an iPhone.">මේක Android ෆෝන් වලට විතරයි. iPhone එකට දාන්න බෑ.</p>
+    <p class="warn" id="apple" hidden data-en="The app cannot be installed on an iPhone or iPad. Play it in the browser instead.">App එක iPhone, iPad වලට දාන්න බෑ. ඒ වෙනුවට browser එකෙන් බලන්න.</p>
   </div>
 </div></div>
 <main class="wrap">
   <div class="shots"><img src="p1.webp" width="520" height="1126" alt="තැනක් තෝරලා විස්තර බලන හැටි" loading="lazy"><div><img src="p2.webp" width="1100" height="508" alt="දිය උයන් මැදින් ඇවිදින හැටි" loading="lazy"><img src="p3.webp" width="1100" height="508" alt="රෑට පේන සීගිරිය" loading="lazy"></div></div>
-  <h2 data-en="How to install it">ෆෝන් එකට දාන හැටි</h2>
+  <h2 data-en="How to install the app">App එක දාන හැටි</h2>
   <ol>
     <li><b data-en="Download it">බාගන්න</b><span data-en="Tap the orange button. The phone may say “File might be harmful”. It says that for every app from outside the Play Store. Tap “Download anyway”.">තැඹිලි button එක ඔබන්න. ෆෝන් එකෙන් “File might be harmful” කියලා අහන්න පුළුවන්. Play Store එකෙන් පිට ඕනම app එකකට ඒක අහනවා. “Download anyway” ඔබන්න.</span></li>
     <li><b data-en="Open the file">File එක open කරන්න</b><span data-en="Open Sigiriya-3D.apk from the notification or from Downloads.">Notification එකෙන් හරි Downloads එකෙන් හරි Sigiriya-3D.apk එක ඔබන්න.</span></li>
@@ -82,9 +85,11 @@ footer{padding:60px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dim)}
 </main>
 <script>
 const ua = navigator.userAgent, $ = s => document.querySelector(s), els = [...document.querySelectorAll('[data-en]')]; els.forEach(e => e.dataset.si = e.innerHTML);
-const set = l => { document.documentElement.lang = l; els.forEach(e => e.innerHTML = e.dataset[l]); $('#lang').textContent = l === 'si' ? 'English' : 'සිංහල'; $('#lang').lang = l === 'si' ? 'en' : 'si'; document.title = l === 'si' ? 'සීගිරිය 3D | Android app එක බාගන්න' : 'Sigiriya 3D | Download the Android app'; };
+const set = l => { document.documentElement.lang = l; els.forEach(e => e.innerHTML = e.dataset[l]); $('#lang').textContent = l === 'si' ? 'English' : 'සිංහල'; $('#lang').lang = l === 'si' ? 'en' : 'si'; document.title = l === 'si' ? 'සීගිරිය 3D | Rawana Creations' : 'Sigiriya 3D | Rawana Creations'; };
 $('#lang').onclick = () => set(document.documentElement.lang === 'si' ? 'en' : 'si');
-if (/iPhone|iPad|iPod/.test(ua)) $('#apple').hidden = false; else if (/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|trill|BytedanceWebview/i.test(ua)) $('#inapp').hidden = false;
+const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // an iPad calls itself a Mac
+if (!/Android/.test(ua)) { $('#play').classList.remove('alt'); $('#get').classList.add('alt'); $('.acts').prepend($('#play')); }
+if (ios) { $('#apple').hidden = false; $('#get').hidden = true; } else if (/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|trill|BytedanceWebview/i.test(ua)) $('#inapp').hidden = false;
 </script>
 </body>
 </html>
