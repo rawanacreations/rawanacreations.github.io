@@ -481,12 +481,18 @@ function terrain() {
   WORLD.H = (x, n) => { x = clamp(x, -1199, 1199); n = clamp(n, -1199, 1199); const i = fx(x), j = fn(n), u = (x - xs[i]) / (xs[i + 1] - xs[i]), v = (n - ns[j]) / (ns[j + 1] - ns[j]), h = (a, b) => pos[(b * w + a) * 3 + 1], a = h(i, j), c = h(i + 1, j + 1); return u >= v ? a + (h(i + 1, j) - a) * u + (c - h(i + 1, j)) * v : a + (c - h(i, j + 1)) * u + (h(i, j + 1) - a) * v; };
 }
 
+// the summit rock must lie under every terrace and flight, also near the cliff, or it buries the steps
+const capUnder = (x, n, y) => {
+  const m = LOW ? 1.5 : .9; for (const t of SUM) { const b = t.box ||= (() => { const o = [1e9, 1e9, -1e9, -1e9]; for (let i = 2; i < t.length; i += 2) { o[0] = Math.min(o[0], t[i]); o[1] = Math.min(o[1], t[i + 1]); o[2] = Math.max(o[2], t[i]); o[3] = Math.max(o[3], t[i + 1]); } return o; })(); if (t[0] - .45 >= y || x < b[0] - m || n < b[1] - m || x > b[2] + m || n > b[3] + m) continue; if (inPoly(t, x, n)) y = t[0] - .45; else if ([[m, 0], [-m, 0], [0, m], [0, -m], [m * .7, m * .7], [-m * .7, m * .7], [m * .7, -m * .7], [-m * .7, -m * .7]].some(d => inPoly(t, x + d[0], n + d[1]))) y = Math.min(y, t[0] - .2); }
+  for (const l of LINKS) { const f = l.f ||= flight(l), a = x - f.x, b = n - f.n, u = a * f.dx + b * f.dn, v = a * f.dn - b * f.dx; if (Math.abs(v) < f.w / 2 + m && u > Math.min(0, f.L - f.r) - m && u < f.L + .5 + m) y = Math.min(y, lerp(f.h0, f.h1, clamp((u - m - f.L + f.r) / f.r, 0, 1)) - (Math.abs(v) < f.w / 2 ? .45 : .2)); }
+  return y;
+};
 function rockMesh() {
   const A = LOW ? 260 : 440, Y = LOW ? 80 : 130, K = LOW ? 40 : 64, v = [], c = [], x = [];
   for (let j = 0; j <= Y + K; j++) for (let i = 0; i < A; i++) {
     const a = i / A * TAU, top = rimH(a);
     let r, y;
-    if (j <= Y) { y = lerp(26, top, Math.pow(j / Y, .92)); r = rockR(a, y); } else { const f = 1 - (j - Y) / K; r = rockR(a, top) * f; y = capH(RC[0] + Math.cos(a) * r, RC[1] + Math.sin(a) * r); }
+    if (j <= Y) { y = lerp(26, top, Math.pow(j / Y, .92)); r = rockR(a, y); } else { const f = 1 - (j - Y) / K; r = rockR(a, top) * f; const X = RC[0] + Math.cos(a) * r, N = RC[1] + Math.sin(a) * r; y = capUnder(X, N, capH(X, N)); }
     v.push(RC[0] + Math.cos(a) * r, y, -(RC[1] + Math.sin(a) * r));
     // darker where the wall is undercut, warm near the frescoes
     const u = j <= Y ? clamp((rockR(a, y + 9) - r) / 9, -1, 1) : 0, ao = 1 - .38 * clamp(u, 0, 1), wm = 0;
@@ -535,6 +541,7 @@ function gardens(B, S, L, A) {
   for (const [u, half, h] of [[4, 24, 1.7], [164, 24, 3.4], [250, 40, 2.8]]) for (const s of [1, -1]) {
     gbox(B, u, s * (3.4 + (half - 3.4) / 2), 1.6, h, half - 3.4, G(u - 3) - .3); gbox(B, u, s * 3.9, 3.4, h + 1, 1.6, G(u - 3) - .3);
     const lo = G(u - 3), hi = G(u + 3); for (let k = 0; k < 6; k++) if (s > 0) gbox(S, u - 2.2 + k * .45, 0, 2.7 - k * .45, (hi - lo) * (k + 1) / 6 + .06, 6, lo, C_LIME);
+    if (s > 0) gbox(S, u + 1.35, 0, 2.5, hi - lo + .06, 6, lo, C_LIME); // landing: the drawn ground comes up only two metres further on
   }
   // gatehouse square at the head of garden 3
   for (const s of [1, -1]) { gbox(B, 177, s * 14, 26, 1.8, 1.2, G(177)); gbox(B, 171, s * 8.5, 1.2, 1.4, 11, G(171)); gbox(B, 183, s * 7.5, 8, 1, 1.1, G(177)); }
@@ -552,9 +559,9 @@ function gardens(B, S, L, A) {
   for (const s of [1, -1]) {
     const y = G(72), c = uv(72, s * 85); const isl = ring(72, s * 85, 31, 19, 40, .7); L.prism(offset(isl, -.9), y - 2, y + .25, hex('#6f7f3b'));
     gbox(B, 72, s * 85, 40, 1.4, 22, y); gbox(B, 72, s * 85, 28, 1.6, 15, y + 1.4); brickRoom(B, 62, s * 85 - 5, 82, s * 85 + 5, y + 3, 1.3, s > 0 ? 0 : 1);
-    for (let k = 0; k < 7; k++) gbox(S, 72, s * (72.5 + k * .45), 4, .24 * (k + 1), .5, y, C_LIME); for (let k = 0; k < 8; k++) gbox(S, 58 + k * 4, s * 85, .4, rr(.8, 2.2), .4, y + 3, C_GRAN);
-    gbox(B, 72, s * 60, 3.2, .5, 14, y - .1, C_BR, [.9, .85, .78]); // bridge
-    gbox(B, 72, s * 55, 5, 1.1, 2, y - .1);
+    for (let k = 0; k < 13; k++) gbox(S, 72, s * (72.5 + k * .42), 4, Math.min(3.02, .24 * (k + 1)), .5, y, C_LIME); for (let k = 0; k < 8; k++) gbox(S, 58 + k * 4, s * 85, .4, rr(.8, 2.2), .4, y + 3, C_GRAN);
+    gbox(B, 72, s * 59.3, 3.2, .5, 16.2, y - .1, C_BR, [.9, .85, .78]); // bridge
+    for (const e of [1, -1]) gbox(B, 72 + e * 2.05, s * 55, .9, 1.1, 2, y - .1);
   }
   // octagon rim steps, round tree ring
   { const c = [-274, 25], y = G(210); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; B.box(c[0] + Math.cos(a) * 3, y - .1, -(c[1] + Math.sin(a) * 3), .8, .75, 1, a + Math.PI / 2, C_BR); } }
@@ -601,12 +608,12 @@ function boulders(B, S, K) {
     put(1, x + 8.5, n + .5, 6, 6.6, 7.6, .3, 0, .24); put(0, x + 5, n + 9, 5, 5, 4.5, 1.2); put(2, x + 3, n - 10, 4, 3.4, 4, .2); ROCKS.push([x, n, 4]); wallLine(B, [[x - 4, n + 5], [x - 6.5, n], [x - 4, n - 6]], .7, 1.1); }
   // Audience Hall: boulder with its top cut flat, throne and steps
   { const x = -141, n = -108, y = ground(x, n), top = y + 2.6, o = Array.from({ length: 26 }, (_, i) => { const a = i / 26 * TAU, r = 8.4 + noise(Math.cos(a) * 2 + 4, Math.sin(a) * 2) * 2.4; return [x + Math.cos(a) * r * 1.15, n + Math.sin(a) * r * .85]; });
-    S.prism(o, y - 3, top, C_GRAN); S.box(x + 6, top, -n, 1.6, .75, 5.2, .1, C_GRAN); S.box(x + 7, top, -n, .7, 1.5, 5.2, .1, C_GRAN); for (const s of [-1, 1]) S.box(x + 5, top, -n + s * 3.6, 3, .35, .9, .1, C_GRAN); for (let i = 0; i < 9; i++) S.box(x - 10.4 + i * .42, y - .6, -n + 2, .5, .6 + (i + 1) * .3, 2.2, 0, C_GRAN); S.prism([[x - 6, n + 4.6], [x + 3, n + 5.6], [x + 3, n + 5], [x - 6, n + 4]], top, top + .3, C_GRAN); ROCKS.push([x, n, 11]); WORLD.audTop = top; }
+    S.prism(o, y - 3, top, C_GRAN); S.box(x + 6, top, -n, 1.6, .75, 5.2, .1, C_GRAN); S.box(x + 7, top, -n, .7, 1.5, 5.2, .1, C_GRAN); for (const s of [-1, 1]) S.box(x + 5, top, -n + s * 3.6, 3, .35, .9, .1, C_GRAN); for (let i = 0; i < 11; i++) S.box(x, top - 4, -n - 7.5 - i * .34, 2.6, 3.98 - i * .25, .36, 0, C_GRAN); S.prism([[x - 6, n + 4.6], [x + 3, n + 5.6], [x + 3, n + 5], [x - 6, n + 4]], top, top + .3, C_GRAN); ROCKS.push([x, n, 11]); WORLD.audTop = top; }
   // Cistern Rock
   { const x = -157, n = -106, y = ground(x, n), top = y + 3.1; put(3, x, n, 5.4, 3.2, 4.4, .5, 0, .28); for (const [a, b, w, d] of [[-2.4, 0, .35, 3.6], [2.4, 0, .35, 3.6], [0, 1.7, 4.9, .35], [0, -1.7, 4.9, .35]]) S.box(x + a, top - .9, -n + b, w, 2, d, 0, C_GRAN); WORLD.cis = { poly: [[x - 2.3, n - 1.6], [x + 2.3, n - 1.6], [x + 2.3, n + 1.6], [x - 2.3, n + 1.6]], y: top + .8 }; }
   // Asana cave, Preaching Rock, Aligala, Rock with Holes
   { const x = -124, n = -72, y = ground(x, n); put(0, x + 2, n, 6, 4, 5, .8, .25, 0, y + .5); put(2, x + 7, n + 3, 4, 5, 4, 0); S.box(x - 3, y - .2, -n + 2, 2.4, .7, 1.2, .3, C_GRAN); }
-  { const x = -129, n = 164; put(1, x, n, 9, 5.5, 7, .3, 0, .25); const y = ground(x, n); for (let i = 0; i < 4; i++) S.box(x - 7.5 + i * .9, y - .3, -n + 2, 3, .9 + i * .75, 5 - i * .5, .2, C_GRAN); }
+  { const x = -129, n = 164; put(1, x, n, 9, 5.5, 7, .3, 0, .25); const y = ground(x, n); for (let i = 0; i < 9; i++) { const a = -11.6 + i * .36; S.box(x + (a - 6.5) / 2, y - .3, -n + 2, -6.5 - a, .55 + i * .25, 5 - i * .28, .2, C_GRAN); } }
   { const x = 215, n = 30, y = ground(x, n); put(1, x, n, 17, 9, 11, .4, .26, 0, y + 2.4); put(3, x - 11, n + 4, 9, 9, 9, 1); put(0, x + 9, n - 14, 6, 5, 6, 0); }
   put(0, 46, 150, 5, 4, 5, 1); put(3, -127, 178, 6, 4, 5, 2);
   // the rest of the tumbled boulders on the slope
@@ -769,6 +776,7 @@ function summit(B, S, L, A, K) {
   { const p = ccw(pts(SUM[2])), e = offset(p, -.45); p.forEach((q, i) => { const a = e[i], b = e[(i + 1) % 4]; if (i !== 0 || true) S.beam([a[0], 160.8, -a[1]], [b[0], 160.8, -b[1]], .9, .45, C_LIME); }); } // stone kerb round the highest floor
   // stair flights: every terrace can be reached on foot
   for (const l of LINKS) { const f = l.f ||= flight(l), put = (u, len, h, w = f.w) => B.box(f.x + f.dx * u, f.h0 - 3, -(f.n + f.dn * u), len, h - f.h0 + 3, w, f.ry, C_BR), s = f.L - f.r; if (s > .1) put(s / 2 - .3, s + .7, f.h0 + .03); for (let i = 0; i < f.k; i++) put(s + (i + .5) * f.g, f.g + .02, lerp(f.h0, f.h1, (i + 1) / f.k) + .02); put(f.L + .25, .55, f.h1 + .03); }
+  { const f = LINKS[14].f, u = f.L - .3, v = -1.5; B.box(f.x + f.dx * u + f.dn * v, f.h0 - 3, -(f.n + f.dn * u - f.dx * v), 1.6, f.h1 - f.h0 + 3.03, 1.6, f.ry, C_BR); } // this flight ends a metre short of its terrace: a landing across the gap
   // the two pools
   L.flat(TOPS.pool, 137.4, [.05, .06, .04]); WORLD.pool = { poly: TOPS.pool, y: 139.6 }; for (let i = 0; i < 9; i++) { const a = TOPS.pool[3], b = TOPS.pool[0], t = (i + 1) / 40, m = [lerp(a[0], TOPS.pool[2][0], t), lerp(a[1], TOPS.pool[2][1], t)]; S.box(m[0], 137, -m[1] - 2, .9, 6.1 - i * .42 > .3 ? 6.1 - i * .42 : .3, 3.2, GRY, C_GRAN); }
   L.flat(TOPS.small, 137.3, [.02, .03, .02]);
@@ -829,7 +837,7 @@ function trees() {
   { const st = LOW ? 13 : 9.2; for (let gx = -720; gx < 320; gx += st) for (let gn = -530; gn < 260; gn += st) { const x = gx + rr(-.45, .45) * st, n = gn + rr(-.45, .45) * st; if (!leafy(x, n) || blocked(x, n, 3) || bad(x, n, 1.2)) continue; const s = rr(8, 14.5); if (sees(x, n, s * .42, s)) continue; place(x, n, s * 1.22); } }
   // trees and bushes on the summit edge
   for (const [x, n, y, r] of TOPS.trees) place(x, n, r * rr(1.9, 2.3), y - .3);
-  for (let g = 84; g < 236; g += rr(2.4, 5)) { const a = g * RAD, r = edgeR(a) * rr(.9, .975), x = RC[0] + Math.cos(a) * r, n = RC[1] + Math.sin(a) * r; if (g > 128 && rnd() < .42 || sumH(x, n) > capH(x, n) + .2) continue; place(x, n, rr(3, 5.4), capH(x, n) - 1.1); }
+  for (let g = 84; g < 236; g += rr(2.4, 5)) { const a = g * RAD, r = edgeR(a) * rr(.9, .975), x = RC[0] + Math.cos(a) * r, n = RC[1] + Math.sin(a) * r; if (g > 128 && rnd() < .42 || sumH(x, n) > capH(x, n) + .2) continue; let X = x, N = n; for (let k = 1; k < 30 && LINKS.some(l => segDist(X, N, [l[0], l[1]], [l[2], l[3]]) < l[6] / 2 + 1.5); k++) { X = RC[0] + Math.cos(a + k * .02) * r; N = RC[1] + Math.sin(a + k * .02) * r; } place(X, N, rr(3, 5.4), Math.min(capH(X, N), sumH(X, N)) - 1.1); }
   seed = 1181701500;
   for (const p of [[20, 95], [54, 88], [57, 70], [24, 104]]) place(p[0], p[1], rr(7, 10), 84.6);
   // one flat picture for each tree, drawn square by square

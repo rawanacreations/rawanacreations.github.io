@@ -28,7 +28,7 @@ const SOLID = {
     const { T, S, L, W, C } = this; let hit = false;
     for (let it = 0; it < 3; it++) { let any = false; const x0 = clamp(Math.floor((p.x - R + 1200) / C), 0, W - 1), x1 = clamp(Math.floor((p.x + R + 1200) / C), 0, W - 1), z0 = clamp(Math.floor((p.z - R + 1200) / C), 0, W - 1), z1 = clamp(Math.floor((p.z + R + 1200) / C), 0, W - 1);
       for (let cz = z0; cz <= z1; cz++) for (let cx = x0; cx <= x1; cx++) for (let q = S[cz * W + cx]; q < S[cz * W + cx + 1]; q++) {
-        const a = L[q] * 9, ya = T[a + 1], yb = T[a + 4], yc = T[a + 7]; if (Math.max(ya, yb, yc) < p.y + .56 || Math.min(ya, yb, yc) > p.y + 1.75) continue;
+        const a = L[q] * 9, ya = T[a + 1], yb = T[a + 4], yc = T[a + 7]; if (Math.max(ya, yb, yc) < p.y + .62 || Math.min(ya, yb, yc) > p.y + 1.75) continue;
         if (Math.min(T[a], T[a + 3], T[a + 6]) > p.x + R || Math.max(T[a], T[a + 3], T[a + 6]) < p.x - R || Math.min(T[a + 2], T[a + 5], T[a + 8]) > p.z + R || Math.max(T[a + 2], T[a + 5], T[a + 8]) < p.z - R) continue;
         for (const h of [.9, 1.42]) { near3(T, a, p.x, p.y + h, p.z); const dx = p.x - NP[0], dy = p.y + h - NP[1], dz = p.z - NP[2], dh = Math.hypot(dx, dz), r2 = R * R - dy * dy; if (r2 <= 0) continue; const r = Math.sqrt(r2); if (dh >= r) continue; if (dh > 1e-4) { const k = (r - dh) / dh; p.x += dx * k; p.z += dz * k; any = hit = true; } }
       } if (!any) break; }
