@@ -2,7 +2,7 @@
 // Walking on foot: feet and walls, the fenced ways up the rock, small map, binoculars, torch, places found.
 const WALK = { on: false };
 {
-  const $ = s => document.querySelector(s), EYE = 1.64, keys = new Set(), stick = { x: 0, y: 0 }, P = { x: 0, y: 0, z: 0, vx: 0, vz: 0, vy: 0, yaw: 90, pitch: 0, ground: true, line: null, s: 0, off: 0, dir: 1, kind: -1, step: 0, eye: 0, idle: 9, auto: false, spun: 0, c0: 0, jam: 0, jx: 0, jz: 0 };
+  const $ = s => document.querySelector(s), EYE = 1.64, keys = new Set(), stick = { x: 0, y: 0 }, P = { x: 0, y: 0, z: 0, vx: 0, vz: 0, vy: 0, yaw: 90, pitch: 0, ground: true, line: null, s: 0, off: 0, dir: 1, kind: -1, step: 0, eye: 0, idle: 9, auto: false, spun: 0, spun0: 0, sw: 0, c0: 0, a0: 0, ok: 1, ax: 0, az: 0, owe: 0, jam: 0, jx: 0, jz: 0 };
   let A, lines, touch = matchMedia('(pointer:coarse)').matches, bino = false, zoom = 5, fov = 62, torch = false, found, time = 0, near = null, nearD = 0, big = false, hintT = 0, toastT = 0, sens = .12;
   const T = {
     si: { exit: 'සිතියමට', found: (a, b) => `හොයාගත්තා ${a} / ${b}`, got: 'හොයාගත්තා', info: 'විස්තර', far: d => d < 1000 ? `මීටර් ${d}` : `කිලෝමීටර් ${(d / 1000).toFixed(1)}`, bino: 'දුරදක්නය', torch: 'ටෝච් එක', sound: 'සද්දේ', time: 'වෙලාව', jump: 'පනින්න', map: 'ලොකු සිතියම', n: 'උ', next: 'ළඟම', all: 'ඔක්කොම හොයාගත්තා!', up: 'බිතු සිතුවම්වලට නගින්න', upHint: 'ඉබේම යනවා. නවත්තන්න S ඔබන්න.', upTouch: 'ඉබේම යනවා. නවත්තන්න වම් stick එක පහළට අදින්න.', down: 'පහළට බහින්න', back: 'පාරට යන්න', click: 'සිතියමේ තැනක් ඔබන්න, එතනට යන්න.', bad: 'එතන හිටගන්න බැහැ. වෙන තැනක් ඔබන්න.', help: '<b>W A S D</b> ඇවිදින්න, <b>Shift</b> දුවන්න, <b>Space</b> පනින්න, <b>B</b> දුරදක්නය, <b>F</b> ටෝච් එක, <b>M</b> සිතියම. මුලින්ම තිරේ click කරලා mouse එකෙන් වටේ බලන්න.', helpTouch: 'වම් ඇඟිල්ලෙන් ඇවිදින්න, දකුණු ඇඟිල්ලෙන් වටේ බලන්න.' },
@@ -18,7 +18,7 @@ const WALK = { on: false };
   }
   const on = (l, s) => { s = clamp(s, 0, l.len); let a = 0, b = l.l.length - 1; while (b - a > 1) { const m = a + b >> 1; l.l[m] <= s ? a = m : b = m; } const f = (s - l.l[a]) / (l.l[b] - l.l[a] || 1), p = l.p[a], q = l.p[b], h = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1; return { x: lerp(p[0], q[0], f), y: lerp(p[1], q[1], f), z: lerp(p[2], q[2], f), tx: (q[0] - p[0]) / h, tz: (q[2] - p[2]) / h, up: Math.abs(q[1] - p[1]) / h }; };
   const nearest = (l, x, y, z) => { let b = 0, d = 1e9; for (let s = 0; s <= l.len; s += .4) { const q = on(l, s), e = Math.hypot(q.x - x, q.y - y, q.z - z); if (e < d) { d = e; b = s; } } return [b, d]; };
-  function attach(l, s) { P.line = l; P.auto = false; P.dir = s > l.len / 2 ? -1 : 1; P.s = clamp(s, 0, l.len); P.off = 0; P.vy = 0; P.ground = true; P.climb = 0; P.aim = null; P.top = 0; }
+  function attach(l, s) { P.line = l; P.auto = false; P.dir = s > l.len / 2 ? -1 : 1; P.s = clamp(s, 0, l.len); P.off = 0; P.vy = 0; P.ground = true; P.climb = 0; P.aim = null; P.top = 0; P.c0 = NaN; P.ok = 1; P.owe = 0; }
   // one press climbs the whole spiral stair; k = which stair, up = 1 or down = 0
   function climb(k, up) { const f = lines[2], C = f.coils; if (P.line !== f) attach(f, k ? f.len - .05 : .05); else if (!up && P.s > C[0] && P.s < C[1]) P.s = k ? C[1] - .8 : C[0] + .8; P.off = 0; P.aim = null; P.dir = !!k === !!up ? -1 : 1; P.climb = 1; P.idle = 9; toast(touch ? L().upTouch : L().upHint, 3.5); }
 
@@ -54,22 +54,26 @@ const WALK = { on: false };
   // the way a stair runs from here, a step ahead, so that a bend counts as soon as it is reached; d = 1 on, -1 back
   const ahead = (l, s, d) => { const [lo, hi] = l.turn || [0, l.len], a = on(l, s), b = on(l, clamp(s + d * .8, lo, hi)), x = b.x - a.x, z = b.z - a.z, h = Math.hypot(x, z); return h > .3 ? [x / h, z / h, b.y - a.y] : [a.tx * d, a.tz * d, 0]; };
   // does the stair lead the feet? It goes on through every bend until the person lets go or really turns round: 1 yes, 0 no, 2 gone into a spiral stair
-  function steer(l, i, m) {
+  // c0, ok: the view when the person last looked along this flight; a bend of the stair is never taken for a turn of the person
+  function steer(l, i, m, dt) {
     const w = P.yaw * RAD, X = Math.sin(w), Z = -Math.cos(w), gx = (X * i[1] - Z * i[0]) / m, gz = (Z * i[1] + X * i[0]) / m, c = P.spun + Math.atan2(i[0], i[1]) / RAD;
+    const meant = !P.auto || (P.sw < 60 && (l.helix || Math.abs(wrap(c - P.c0)) > 30)); // turned to a door and keeps looking at it, not just a glance in passing
     for (const [k, s] of WORLD.spiral.entries()) {
-      if (-(gx * s.face[0] + gz * s.face[1]) < .88) continue; if (l === lines[0] && Math.abs(P.s - s.s0) < .9) { P.auto = false; return 0; } // turned to the door of a spiral stair
+      if (!meant || -(gx * s.face[0] + gz * s.face[1]) < .88) continue; if (l === lines[0] && Math.abs(P.s - s.s0) < 1.7) { P.auto = false; P.s = lerp(P.s, s.s0, Math.min(1, dt * 8)); return 0; }
       if (l.helix && !P.top) { const e = on(l, l.door[k]); if (Math.hypot(e.x - P.x, e.z - P.z) < 1) { P.s = l.coils[k] + (k ? .03 : -.03); P.dir = k ? 1 : -1; return 2; } }
     }
     if (l.helix) { // out of the spiral stair first; then the gallery is one way from end to end
       if (P.top && l.door.every(s => { const e = on(l, s); return Math.hypot(e.x - P.x, e.z - P.z) > 1.3; })) P.top = 0;
-      if (P.s < l.door[0] || P.s > l.door[1]) { P.dir = P.s < l.door[0] ? 1 : -1; P.auto = true; P.c0 = c; return 1; }
+      if (P.s < l.door[0] || P.s > l.door[1]) { P.dir = P.s < l.door[0] ? 1 : -1; P.auto = true; P.c0 = c; P.ok = 1; P.ax = P.az = 0; return 1; }
       const e = P.s < l.turn[0] ? l.turn[0] : P.s > l.turn[1] ? l.turn[1] : 0; if (e) { P.s = 2 * e - P.s; P.dir *= -1; } P.s = clamp(P.s, l.turn[0] + .01, l.turn[1] - .02);
     }
     const a = ahead(l, P.s, P.dir), b = ahead(l, P.s, -P.dir), A = gx * a[0] + gz * a[1], B = gx * b[0] + gz * b[1];
+    const turned = Math.abs(wrap(c - P.c0)) || 0, pull = i[1] < -.3, next = () => pull ? -1 : Math.max(...(P.auto || turned < 110 ? [1.2, 1.9, 2.6] : [.6, 1.2]).map(k => { const q = on(l, clamp(P.s + P.dir * k, (l.turn || [0])[0] + .01, (l.turn || [0, l.len])[1] - .01)); return (gx * q.tx + gz * q.tz) * P.dir; }));
+    const aim = () => { const d = ahead(l, P.s, P.dir), e = gx * d[0] + gz * d[1]; if (P.ok < 1 || e > .93 || e >= P.a0) { P.c0 = c; P.a0 = e; } P.ok = 1; P.ax = d[0]; P.az = d[1]; };
     if (!P.auto) {
-      const f = Math.max(A, -B), g = Math.max(B, -A), look = Math.abs(P.pitch) > 14 ? Math.sign(P.pitch) : 0; if (Math.max(f, g) <= .35) return 0;
-      if (f <= .35 || (g > .35 && (g > f + .3 || (look && a[2] * look < -.05 && b[2] * look > .05)))) P.dir *= -1; P.auto = true; P.c0 = c; // at a hairpin both flights lie the same way: keep going, unless the eyes say up or down
-    } else if (A > .8) P.c0 = c; else if (A < -.5 && Math.abs(wrap(c - P.c0)) > 80 && (P.pitch * a[2] < -4 || (!l.helix && (P.dir > 0 ? P.s : l.len - P.s) < 2) || ![1.2, 1.9, 2.6].some(k => { const q = on(l, clamp(P.s + P.dir * k, (l.turn || [0])[0] + .01, (l.turn || [0, l.len])[1] - .01)); return (gx * q.tx + gz * q.tz) * P.dir > .4; }))) { P.dir *= -1; P.c0 = c; }
+      const f = Math.max(A, -B, next()), g = Math.max(B, -A), look = Math.abs(P.pitch) > 14 ? Math.sign(P.pitch) : 0; if (Math.max(f, g) <= .35) return 0;
+      if (f <= .35 || (pull && turned > 150) || (g > .35 && (g > f + .3 || (look && a[2] * look < -.05 && b[2] * look > .05)))) P.dir *= -1; P.auto = true; P.ok = 0; aim(); // at a hairpin both flights lie the same way: keep going, unless the eyes say up or down
+    } else if (P.ok < 1 && A > .6) { P.ok += dt / .6; if (P.ok >= 1) { P.ok = 0; aim(); } } else if (A > .8) aim(); else if (a[0] * P.ax + a[1] * P.az < .5) { P.c0 = c; P.ok = 0; P.ax = a[0]; P.az = a[1]; } else if (P.ok >= 1 && A < -.5 && turned > 90 && (P.pitch * a[2] < -4 || (!l.helix && (P.dir > 0 ? P.s : l.len - P.s) < 2) || next() <= .4)) { P.dir *= -1; P.ok = 0; aim(); }
     return 1;
   }
   function moveLine(dx, dz, dt) {
@@ -77,8 +81,8 @@ const WALK = { on: false };
     const slow = Math.max(1, .55 + q.up * .75), pace = (run() ? 5.6 : 3) / slow, follow = (far, k) => { let s = P.s + P.dir * far; if (l.turn && P.s >= l.turn[0] && P.s <= l.turn[1]) s = clamp(s, l.turn[0] + .01, l.turn[1] - .01); const g = on(l, s), w = Math.atan2(g.tx * P.dir, -g.tz * P.dir) / RAD; P.yaw = (P.yaw + wrap(w - P.yaw) * Math.min(1, dt * k) + 360) % 360; };
     if (coil || P.climb) { P.auto = true; ds = f * P.dir * (coil ? 1.35 * (run() ? 1.9 : 1) : pace) * dt; P.off *= 1 - Math.min(1, dt * (coil ? 9 : 1.5)); if (ds && P.idle > .3) { follow(coil ? .25 : .7, coil ? 6 : 4.2); if (coil) P.pitch = lerp(P.pitch, (P.s < l.coils[0]) === (P.dir > 0) ? -3 : -18, Math.min(1, dt * 2)); }
       else if (coil && q.up > .1) P.yaw = (P.yaw + (P.s < l.coils[0] ? -1 : 1) * ds / .76 / RAD + 360) % 360; } // looking around: the view still turns with the stair
-    else { const lead = m > .12 ? steer(l, i, m) : P.auto = 0;
-      if (lead === 1) { ds = m * P.dir * pace * dt; P.off *= 1 - Math.min(1, dt * 1.5); if (f > .3 && P.idle > (Math.abs(wrap(P.spun + Math.atan2(i[0], i[1]) / RAD - P.c0)) > 20 ? 1.4 : .3)) follow(.7, 4.2); } // the view comes round with the stair, later when the person is looking at something
+    else { const lead = m > .12 ? steer(l, i, m, dt) : P.auto = 0;
+      if (lead === 1) { ds = m * P.dir * pace * dt; P.off *= 1 - Math.min(1, dt * 1.5); { const n = on(l, P.s + ds), h = wrap((Math.atan2(n.tx, -n.tz) - Math.atan2(q.tx, -q.tz)) / RAD); if (Math.abs(h) < 20) P.owe += h; const o = P.owe * Math.min(1, dt * 6); P.owe -= o; if (f > .3 && P.ok >= 1 && P.idle <= .3) P.yaw = (P.yaw + o + 360) % 360; } if (f > .3 && (P.ok < 1 || P.idle > (Math.abs(wrap(P.spun + Math.atan2(i[0], i[1]) / RAD - P.c0)) > 20 ? 1.4 : .3))) follow(.7, P.ok >= 1 || P.idle > .3 ? 4.2 : 3); } // the view comes round with the stair, later when the person is looking at something
       else if (!lead) { ds = (dx * q.tx + dz * q.tz) / slow; P.off = clamp(P.off - dx * q.tz + dz * q.tx, -l.w, l.w); if (l === lines[0] && v > 1e-4) for (const [k, s] of WORLD.spiral.entries()) if (Math.abs(P.s - s.s0) < .9 && Math.abs(P.off) > l.w - .02 && -(dx * s.face[0] + dz * s.face[1]) > v * .55) { climb(k, 1); return v; } } }
     const gal = l.helix && !P.climb && P.s > l.coils[0] && P.s < l.coils[1] ? P.s < l.turn[0] ? [l.coils[0] + .02, l.turn[0]] : P.s > l.turn[1] ? [l.turn[1], l.coils[1] - .02] : [l.turn[0] + .01, l.turn[1] - .02] : null;
     P.s += ds; if (gal && !coil) P.s = clamp(P.s, ...gal); // the way down opens only to someone who turns to it
@@ -126,7 +130,7 @@ const WALK = { on: false };
 
   // ---------- each frame ----------
   WALK.step = (dt, cam) => {
-    P.idle += dt;
+    P.idle += dt; if (dt) { P.sw = lerp(P.sw, Math.abs(P.spun - P.spun0) / dt, Math.min(1, dt * 15)); P.spun0 = P.spun; }
     const [ix, iy] = input(), a = P.yaw * RAD, sp = (run() ? 7.2 : 3.3) * (bino ? .45 : 1), fx = Math.sin(a), fz = -Math.cos(a), wx = (fx * iy - fz * ix) * sp, wz = (fz * iy + fx * ix) * sp, k = Math.min(1, dt * (P.ground ? 11 : 2.5)); P.vx = lerp(P.vx, wx, k); P.vz = lerp(P.vz, wz, k); const tn = (has('ArrowRight') - has('KeyQ', 'ArrowLeft')) * 95 * dt; if (tn) turn(tn, 0);
     const dx = P.vx * dt, dz = P.vz * dt; let went = 0; if (big) { /* reading the map */ } else if (P.line || ((ix || iy) && P.ground && tryLines(dx, dz))) { went = moveLine(dx, dz, dt); P.jam = 0; } else { const x = P.x, z = P.z; if (Math.hypot(x - P.jx, z - P.jz) > .7) { P.jx = x; P.jz = z; P.jam = 0; } else if (ix || iy) P.jam += dt; if (Math.abs(dx) + Math.abs(dz) > 1e-5) move(dx, dz); went = Math.hypot(P.x - x, P.z - z);
       if (!P.ground) { P.vy -= 12.5 * dt; P.y += P.vy * dt; const f = floor(P.x, P.z, P.y); if (P.y <= f) { P.y = f; if (P.vy < -3) SND.step(P.kind, 1.5); P.vy = 0; P.ground = true; } } }
